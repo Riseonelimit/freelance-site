@@ -5,6 +5,7 @@ import Layout from './Layout'
 import Home from './pages/Home'
 import ServicePage from './pages/Service'
 import ProjectPage, { NotFound } from './pages/Project'
+import BrandConcept from './pages/BrandConcept'
 import './styles.css'
 
 const router = createHashRouter([
@@ -14,6 +15,7 @@ const router = createHashRouter([
     children: [
       { index: true, element: <Home /> },
       { path: 'services/:id', element: <ServicePage /> },
+      { path: 'services/brand/:slug', element: <BrandConcept /> },
       { path: 'work/:slug', element: <ProjectPage /> },
       { path: '*', element: <NotFound /> },
     ],

@@ -80,7 +80,7 @@ export const services: Service[] = [
     short: 'Identity',
     title: 'Brand identity',
     intro:
-      'I draw the mark, choose the type and put them to work across your site, packaging or next launch.',
+      'I design logos and show you how to use them on your website, packaging and signs.',
     enquiry: 'Discuss an identity',
     outputs: ['Logo & wordmark', 'Type & colour', 'Editable templates'],
     process: [

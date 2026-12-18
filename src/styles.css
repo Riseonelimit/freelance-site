@@ -485,6 +485,13 @@ main:focus,
 .desk-caption .line-link {
   justify-self: end;
 }
+.caption-examples {
+  display: inline-block;
+  color: var(--blue);
+  font-weight: 620;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .practice {
   background: var(--light-stock);
   border-block: 1px solid #c8cbbd;
@@ -652,8 +659,15 @@ main:focus,
   letter-spacing: -0.023em;
   text-wrap: pretty;
 }
-.service-heading .ink-button {
+.service-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 24px;
   margin-top: 24px;
+}
+.service-actions .line-link {
+  color: var(--blue);
 }
 .service-hero .specimen {
   width: 105%;
@@ -960,7 +974,7 @@ main:focus,
     animation: note-in 0.71s var(--ease) both;
   }
   .service-heading > p,
-  .service-heading > .ink-button {
+  .service-actions {
     animation: copy-set 0.45s var(--ease) both;
   }
 }

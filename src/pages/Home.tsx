@@ -6,6 +6,7 @@ import { PaperSpecimen } from '../components/PaperSpecimen'
 import { ProcessSheet } from '../components/ProcessSheet'
 import { Ideas } from '../components/Ideas'
 import { useStudio } from '../components/StudioUI'
+import { logoGalleryPath } from '../branding/studies'
 import { projects, services, studio } from '../content'
 
 function ServiceWord({ label }: { label: string }) {
@@ -66,7 +67,17 @@ function ServiceDesk() {
             <span className="ink-square" aria-hidden="true" />
             {active.title}
           </div>
-          <p>{active.intro}</p>
+          <p>
+            {active.intro}
+            {active.id === 'brand' && (
+              <>
+                {' '}
+                <Link className="caption-examples" to={logoGalleryPath} viewTransition>
+                  See logo concepts
+                </Link>
+              </>
+            )}
+          </p>
           <button type="button" className="line-link" onClick={() => startProject(active.id)}>
             {active.enquiry}
             <ArrowUpRightIcon />

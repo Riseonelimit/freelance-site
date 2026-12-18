@@ -4,6 +4,8 @@ A React and TypeScript portfolio for commissioning websites, brand identities, c
 
 The **Ideas I’ve worked on** bento pairs everyday questions with screenshots. Each example and each entry under **Previous work** opens a project page inside the portfolio, with a full-size screen preview. Visitors can add, edit or remove a private idea on their device and carry it into an email enquiry to Anand.
 
+The **Identity** service includes three self-initiated branding studies. Each shows an original logo in colour and one ink alongside its use on packaging, a record sleeve or a shop sign. [View all three designs](docs/branding-preview.webp)
+
 ![Anand’s service index, three-fold process leaflet and ideas bento with a space for a visitor’s idea](docs/preview.webp)
 
 ## Run locally
@@ -26,6 +28,7 @@ For a production preview, run `npm run build`, then `npm run preview`. Vite writ
 | Interactive process sheet | [Process sheet](src/components/ProcessSheet.tsx) and [fold styles](src/components/ProcessSheet.css) |
 | Ideas bento and visitor’s draft | [Ideas](src/components/Ideas.tsx), [styles](src/components/Ideas.css) and [project examples](src/content.ts) |
 | Individual service pages | [Service](src/pages/Service.tsx) |
+| Branding concepts, logo applications and original drawings | [Studies](src/branding/studies.ts), [editable artwork](artwork/branding/masters.mjs) and [exported images](src/assets/branding) |
 | Individual project pages and full-size screen viewer | [Project](src/pages/Project.tsx) and [screenshots](src/assets/work) |
 | Service dropdowns in the leaflet and enquiry form | [Service selector](src/components/ServiceSelect.tsx) |
 | Printed artwork and folding motion | [Print designs](src/components/specimenPrint.ts) and [paper renderer](src/components/paperRenderer.ts) |
