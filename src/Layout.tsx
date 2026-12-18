@@ -11,6 +11,7 @@ import { CopySimpleIcon } from '@phosphor-icons/react/dist/csr/CopySimple'
 import { ListIcon } from '@phosphor-icons/react/dist/csr/List'
 import { XIcon } from '@phosphor-icons/react/dist/csr/X'
 import { ContactDialog } from './components/ContactDialog'
+import { StudioCursor } from './components/StudioCursor'
 import {
   SectionLink,
   copyText,
@@ -278,6 +279,7 @@ export default function Layout() {
         />
       )}
       <ScrollRestoration getKey={scrollKey} />
+      <StudioCursor />
     </>
   )
 }

@@ -1,0 +1,65 @@
+:root[data-fold-cursor],
+:root[data-fold-cursor] dialog::backdrop {
+  cursor:
+    var(--studio-pointer) 2 2,
+    auto;
+}
+
+:root[data-fold-cursor] :is(a[href], button:enabled, [role='combobox'], [role='option']) {
+  cursor:
+    var(--studio-pointer) 2 2,
+    pointer;
+}
+
+:root[data-fold-cursor]
+  :is(input, textarea, select, [contenteditable]:not([contenteditable='false'])) {
+  cursor: auto;
+}
+
+.cursor-print {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: clip;
+  contain: strict;
+  pointer-events: none;
+  view-transition-name: cursor-print;
+}
+
+::view-transition-group(cursor-print) {
+  display: none;
+}
+
+.cursor-print::after {
+  content: '';
+  position: absolute;
+  top: var(--print-y);
+  left: var(--print-x);
+  width: 24px;
+  height: 24px;
+  background:
+    linear-gradient(var(--blue), var(--blue)) top left / 7px 2px,
+    linear-gradient(var(--blue), var(--blue)) top left / 2px 7px,
+    linear-gradient(var(--blue), var(--blue)) bottom right / 7px 2px,
+    linear-gradient(var(--blue), var(--blue)) bottom right / 2px 7px;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 1px 0 var(--paper)) drop-shadow(0 -1px 0 var(--paper));
+  animation: cursor-impression 300ms ease-out both;
+}
+
+@keyframes cursor-impression {
+  from {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) rotate(-12deg) scale(0.42);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-4deg) scale(1.2);
+  }
+}
+
+@media print {
+  .cursor-print {
+    display: none;
+  }
+}
