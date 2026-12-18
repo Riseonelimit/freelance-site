@@ -3,7 +3,8 @@ import { createRoot } from 'react-dom/client'
 import { createHashRouter, RouterProvider } from 'react-router-dom'
 import Layout from './Layout'
 import Home from './pages/Home'
-import ProjectPage, { NotFound } from './pages/Project'
+import ServicePage from './pages/Service'
+import PreviousProject, { NotFound } from './pages/Project'
 import './styles.css'
 
 const router = createHashRouter([
@@ -12,12 +13,12 @@ const router = createHashRouter([
     element: <Layout />,
     children: [
       { index: true, element: <Home /> },
-      { path: 'work/:slug', element: <ProjectPage /> },
+      { path: 'services/:id', element: <ServicePage /> },
+      { path: 'work/:slug', element: <PreviousProject /> },
       { path: '*', element: <NotFound /> },
     ],
   },
 ])
-
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <RouterProvider router={router} />

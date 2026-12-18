@@ -1,22 +1,9 @@
 import type { ComponentProps } from 'react'
 import { Link, useLocation, useOutletContext } from 'react-router-dom'
-import { imagePath, type ServiceId } from '../content'
+import type { ServiceId } from '../content'
 
 export type StartProject = (service?: ServiceId) => void
 export const useStartProject = () => useOutletContext<{ startProject: StartProject }>().startProject
-
-export function StudioMark({ small = false }: { small?: boolean }) {
-  return (
-    <span className={small ? 'studio-mark small-mark' : 'studio-mark'} aria-hidden="true">
-      <i />
-      <i />
-      <i />
-      <i />
-      <i />
-      <i />
-    </span>
-  )
-}
 
 export function SectionLink({
   id,
@@ -28,7 +15,7 @@ export function SectionLink({
   return (
     <Link
       {...props}
-      to={`/#${id}`}
+      to={'/#' + id}
       viewTransition={location.pathname !== '/'}
       onClick={(event) => {
         onClick?.(event)
@@ -42,40 +29,12 @@ export function SectionLink({
           return
         if (location.pathname === '/') {
           document.documentElement.classList.add('section-navigation')
-          if (location.hash === `#${id}`) document.getElementById(id)?.scrollIntoView()
+          if (location.hash === '#' + id) document.getElementById(id)?.scrollIntoView()
         }
       }}
     >
       {children}
     </Link>
-  )
-}
-
-export function ResponsiveImage({
-  name,
-  alt,
-  sizes,
-  eager = false,
-  className,
-}: {
-  name: string
-  alt: string
-  sizes: string
-  eager?: boolean
-  className?: string
-}) {
-  return (
-    <img
-      className={className}
-      src={imagePath(name)}
-      srcSet={`${imagePath(name, true)} 720w, ${imagePath(name)} 1440w`}
-      sizes={sizes}
-      alt={alt}
-      width="1440"
-      height="960"
-      loading={eager ? 'eager' : 'lazy'}
-      decoding="async"
-    />
   )
 }
 

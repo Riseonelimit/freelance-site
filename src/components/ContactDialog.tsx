@@ -1,5 +1,4 @@
-import { useRef, useState } from 'react'
-import type { FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/csr/ArrowUpRight'
 import { CopySimpleIcon } from '@phosphor-icons/react/dist/csr/CopySimple'
 import { XIcon } from '@phosphor-icons/react/dist/csr/X'
@@ -19,116 +18,113 @@ export function ContactDialog({
   const [name, setName] = useState('')
   const [note, setNote] = useState('')
   const [status, setStatus] = useState('')
-
   const topic = services.find((item) => item.id === service)?.title || 'Freelance project'
-  const subject = `${topic} enquiry${name.trim() ? ' from ' + name.trim() : ''}`
-  const brief = `Hi Anand,\n\n${note.trim()}\n\nProject focus: ${topic}${name.trim() ? '\n\n' + name.trim() : ''}`
-
+  const subject = topic + ' enquiry' + (name.trim() ? ' from ' + name.trim() : '')
+  const brief = ['Hi Anand,', note.trim(), 'Project focus: ' + topic, name.trim()]
+    .filter(Boolean)
+    .join('\n\n')
   function validNote() {
     if (note.trim()) return true
     noteField.current?.setCustomValidity('Add a few words about your project.')
     noteField.current?.reportValidity()
     return false
   }
-
-  function openDraft(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
+  function openDraft(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
     if (!validNote()) return
-    window.location.href = `mailto:${studio.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(brief)}`
-    setStatus('Finish and send your message in your email app. You can also copy the brief below.')
+    window.location.href =
+      'mailto:' +
+      studio.email +
+      '?subject=' +
+      encodeURIComponent(subject) +
+      '&body=' +
+      encodeURIComponent(brief)
+    setStatus('Send your message in your email app, or copy the brief here.')
   }
-
   return (
     <StudioDialog className="contact-dialog" titleId="inquiry-title" onDismiss={onDismiss}>
-      <div className="dialog-top">
-        <span className="kicker dark-kicker">
-          <span />
-          Project enquiry
-        </span>
-        <button
-          type="button"
-          onClick={onDismiss}
-          className="light-circle"
-          aria-label="Close project enquiry"
-        >
-          <XIcon />
-        </button>
-      </div>
-      <h2 id="inquiry-title">
-        Let’s <em>talk.</em>
-      </h2>
-      <p className="dialog-lead">Tell me a little about what you have in mind.</p>
-      <form onSubmit={openDraft}>
-        <div className="form-row">
-          <label>
-            Your name <span>(optional)</span>
-            <input
-              autoComplete="name"
-              name="name"
-              placeholder="Your name"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              maxLength={100}
-            />
-          </label>
-          <label>
-            Project focus
-            <select
-              name="focus"
-              value={service}
-              onChange={(event) => setService(event.target.value)}
+      {(dismiss) => (
+        <>
+          <div className="dialog-bar">
+            <span className="dialog-brand">anand</span>
+            <button
+              className="dialog-close"
+              type="button"
+              aria-label="Close project enquiry"
+              onClick={dismiss}
             >
-              <option value="">A mix of things</option>
-              {services.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.short}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-        <label>
-          What would you like to make?
-          <textarea
-            name="brief"
-            ref={noteField}
-            rows={4}
-            required
-            placeholder="An idea, a problem to solve, or a link to what you have today…"
-            value={note}
-            onChange={(event) => {
-              event.target.setCustomValidity('')
-              setNote(event.target.value)
-              setStatus('')
-            }}
-          />
-        </label>
-        <div className="form-actions">
-          <button type="submit" className="button button-dark">
-            Open email draft <ArrowUpRightIcon />
-          </button>
-          <button
-            type="button"
-            className="text-link dark-link"
-            onClick={async () => {
-              if (!validNote()) return
-              setStatus(
-                (await copyText(brief))
-                  ? 'Project brief copied.'
-                  : 'Select and copy the text in the project field.',
-              )
-            }}
-          >
-            <CopySimpleIcon /> Copy brief
-          </button>
-        </div>
-        <p className="form-status" role="status">
-          {status}
-        </p>
-      </form>
-      <div className="direct-email">
-        Or email me directly <a href={`mailto:${studio.email}`}>{studio.email}</a>
-      </div>
+              <XIcon />
+            </button>
+          </div>
+          <h2 id="inquiry-title">Project enquiry</h2>
+          <form onSubmit={openDraft}>
+            <label>
+              Your name <span>(optional)</span>
+              <input
+                name="name"
+                autoComplete="name"
+                value={name}
+                maxLength={100}
+                onChange={(e) => setName(e.target.value)}
+              />
+            </label>
+            <label>
+              What do you need?
+              <select name="focus" value={service} onChange={(e) => setService(e.target.value)}>
+                <option value="">Still working it out</option>
+                {services.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.title}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Tell me about the project
+              <textarea
+                name="brief"
+                rows={4}
+                required
+                ref={noteField}
+                value={note}
+                placeholder="A few lines or a link is plenty."
+                onChange={(e) => {
+                  e.target.setCustomValidity('')
+                  setNote(e.target.value)
+                  setStatus('')
+                }}
+              />
+            </label>
+            <div className="form-actions">
+              <button className="ink-button" type="submit">
+                Open email draft <ArrowUpRightIcon />
+              </button>
+              <button
+                className="line-link"
+                type="button"
+                onClick={async () => {
+                  if (validNote())
+                    setStatus(
+                      (await copyText(brief))
+                        ? 'Project brief copied.'
+                        : 'Select the project text to copy it.',
+                    )
+                }}
+              >
+                <CopySimpleIcon />
+                Copy brief
+              </button>
+            </div>
+            <p className="form-status" role="status">
+              {status}
+            </p>
+          </form>
+          <a className="direct-email" href={'mailto:' + studio.email}>
+            {studio.email}
+            <ArrowUpRightIcon />
+          </a>
+        </>
+      )}
     </StudioDialog>
   )
 }

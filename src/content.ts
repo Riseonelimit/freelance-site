@@ -5,142 +5,140 @@ export const studio = {
   linkedin: 'https://www.linkedin.com/in/anand-sarolkar-1298b0239/',
 }
 
-export const studies = [
-  {
-    image: 'orbit',
-    name: 'Orbit',
-    alt: 'An ember-orange loop with hundreds of fine ridges folding into its centre.',
-  },
-  {
-    image: 'fold',
-    name: 'Fold',
-    alt: 'A vermilion fan of pleated material twisting into a sweeping S shape.',
-  },
-  { image: 'bloom', name: 'Bloom', alt: 'Copper-orange layers opening into a sculptural flower.' },
-]
+export type ServiceId = 'web' | 'brand' | 'content' | 'apps'
 
-export const services = [
+export interface Service {
+  id: ServiceId
+  short: string
+  title: string
+  intro: string
+  enquiry: string
+  outputs: [string, string, string]
+  scope: [string, string][]
+}
+
+export const services: Service[] = [
   {
     id: 'web',
-    short: 'Web design',
+    short: 'Websites',
     title: 'Web design & development',
-    description:
-      'A considered home for your business. I map what visitors come to do, design the experience, then build it to work beautifully on the screens they actually use.',
-    deliverables: ['Site strategy', 'Interface design', 'React development'],
+    intro:
+      'I design and build websites where people can see your work, book a visit or buy what you sell.',
+    enquiry: 'Discuss a website',
+    outputs: ['Site structure', 'Interface design', 'Responsive build'],
+    scope: [
+      [
+        'Launch a first site',
+        'A site for your practice, shop or studio. We start with the questions customers ask you, then give each one a clear place on the page.',
+      ],
+      [
+        'Rework an existing site',
+        'Keep what already works. I can reorganise the pages, redraw the interface and rebuild the parts that get in the way on a phone.',
+      ],
+      [
+        'Connect the last step',
+        'Booking, checkout, enquiries or a content editor for your team. I wire up the part that turns a visit into something useful.',
+      ],
+    ],
   },
   {
     id: 'brand',
-    short: 'Brand identity',
+    short: 'Identity',
     title: 'Brand identity',
-    description:
-      'A visual language you can put to work. We pin down what makes your business yours, then turn it into a mark, type, colour and templates that belong together.',
-    deliverables: ['Art direction', 'Visual identity', 'Brand guidelines'],
+    intro:
+      'I draw the mark, choose the type and put them to work across your site, packaging or next launch.',
+    enquiry: 'Discuss an identity',
+    outputs: ['Logo & wordmark', 'Type & colour', 'Editable templates'],
+    scope: [
+      [
+        'Find the visual direction',
+        'Show me your product, the people who buy it and the places they see it. I develop a visual direction around those details.',
+      ],
+      [
+        'Build the identity',
+        'A wordmark or symbol, type choices, a colour palette and examples of how they sit together at different sizes.',
+      ],
+      [
+        'Put it in your hands',
+        'Artwork in the formats you need, editable layouts and a short guide for whoever makes the next post, sign or page.',
+      ],
+    ],
   },
   {
     id: 'content',
-    short: 'Reels & content',
-    title: 'Reels & content',
-    description:
-      'Short-form stories built around what you know best. I work on hooks, scripts, edits and captions so each piece has a reason to earn someone’s attention.',
-    deliverables: ['Reel concepts', 'Short-form editing', 'Content planning'],
+    short: 'Content',
+    title: 'Content design',
+    intro:
+      'I turn what you know about your business into launch copy, social posts and campaign layouts you can use again.',
+    enquiry: 'Discuss content',
+    outputs: ['Story & copy', 'Campaign layouts', 'Social templates'],
+    scope: [
+      [
+        'Shape the story',
+        'Turn a product walkthrough, a customer question or a conversation with your team into a clear angle for a piece of content.',
+      ],
+      [
+        'Make the campaign',
+        'Launch pages, social carousels, email copy and graphics with a consistent voice and a visual connection to your brand.',
+      ],
+      [
+        'Make the next one easier',
+        'Reusable layouts and a publishing plan your team can pick up when there’s something new to share.',
+      ],
+    ],
   },
   {
     id: 'apps',
-    short: 'Custom apps',
-    title: 'Custom apps & workflows',
-    description:
-      'A booking flow, a personal tracker or an internal tool. I can connect the apps you already use or build a custom one around the job you need it to do.',
-    deliverables: ['App development', 'Tool integration', 'Automation'],
+    short: 'Custom tools',
+    title: 'Apps & integrations',
+    intro:
+      'I connect the apps you already use or build a tool for the job, from a personal tracker to a team booking system.',
+    enquiry: 'Discuss a tool',
+    outputs: ['Workflow design', 'Custom software', 'App integrations'],
+    scope: [
+      [
+        'Connect existing apps',
+        'Move information between a form, a spreadsheet, an inbox or another service you already rely on.',
+      ],
+      [
+        'Build a tool around the job',
+        'A personal tracker, a customer portal or an internal app. We start with one real task and build the shortest useful version.',
+      ],
+      [
+        'Take out the repeat work',
+        'Generate documents, send routine updates or collect submissions in one place. I work through the exceptions with you before handover.',
+      ],
+    ],
   },
+]
+
+export const projects = [
   {
-    id: 'growth',
-    short: 'Business growth',
-    title: 'Business & growth',
-    description:
-      'We follow the path from first visit to enquiry, find the awkward steps and choose a change worth testing. That might be a clearer offer, a shorter form or a better follow-up.',
-    deliverables: ['Journey audits', 'Landing pages', 'Measurement plans'],
+    slug: 'physio-durvesh',
+    name: 'Physio Durvesh',
+    type: 'Physiotherapy website',
+    description: 'Home visits and online consultations for Dr. Durvesh Gurap in Pune.',
+    href: 'https://physiodurvesh.com/',
   },
-] as const
-
-export type ServiceId = (typeof services)[number]['id']
-
-export interface Project {
-  slug: string
-  name: string
-  category: string
-  type: string
-  summary: string
-  imageAlt: string
-  screenAlt: string
-  headline: string
-  context: string
-  approach: string
-  detail: string
-  detailLabel: string
-  stack: string[]
-  source: string
-}
-
-export const projects: Project[] = [
   {
     slug: 'sparkcharge',
     name: 'SparkCharge',
-    category: 'EV mobility',
     type: 'Booking platform',
-    summary: 'Find a charging station, reserve a slot and pay in one place.',
-    imageAlt: 'A charging cable connected to a graphite electric car.',
-    screenAlt: 'The original SparkCharge interface with its charging reservation call to action.',
-    headline: 'A clearer route to the next charge.',
-    context:
-      'Finding a charging point answers only half the question. A driver also needs to know when they can plug in. SparkCharge brings discovery and booking into the same journey.',
-    approach:
-      'Our team connected a map of stations with time-slot reservations and Razorpay payments. Drivers can go from looking for a charger to securing a booking without piecing together separate tools.',
-    detailLabel: 'Team & recognition',
-    detail:
-      'Built by Mandar Joshi, Abhishek Rai and Anand Sarolkar. SparkCharge won first prize at a college project competition.',
-    stack: ['React', 'Node.js', 'MongoDB', 'Google Maps API', 'Razorpay'],
-    source: 'https://github.com/Riseonelimit/SparkCharge',
+    description: 'EV charging reservations and payments. Built with Mandar Joshi and Abhishek Rai.',
+    href: 'https://github.com/Riseonelimit/SparkCharge',
   },
   {
     slug: 'life-chronicle',
     name: 'Life Chronicle',
-    category: 'Digital journaling',
     type: 'Personal app',
-    summary: 'A hundred days of writing, one small memory at a time.',
-    imageAlt:
-      'An open clothbound notebook with handwriting and a small landscape print in afternoon light.',
-    screenAlt: 'The original Life Chronicle welcome screen for its 100-day writing challenge.',
-    headline: 'A little room for every day.',
-    context:
-      'A blank journal can be hard to come back to. Life Chronicle gives writing a simple frame, a 100-day challenge to record the moments that might otherwise slip by.',
-    approach:
-      'Writers add entries, follow their progress and explore the reflections other people share. Profiles and comments give each entry a place in a wider conversation.',
-    detailLabel: 'The daily ritual',
-    detail:
-      'The editor, day counter and memory cards keep the focus on one entry at a time. Looking back turns a series of small notes into a personal record.',
-    stack: ['React', 'Node.js', 'Express', 'MySQL'],
-    source: 'https://github.com/Riseonelimit/LifeChronicle',
+    description: 'A daily writing challenge with shared journals.',
+    href: 'https://github.com/Riseonelimit/LifeChronicle',
   },
   {
     slug: 'chatopia',
     name: 'Chatopia',
-    category: 'Communication',
-    type: 'Real-time app',
-    summary: 'A shared space for private conversations and group rooms.',
-    imageAlt: 'Two overlapping glass speech bubbles on a deep blue ground.',
-    screenAlt: 'The original Chatopia landing page with its invitation to start chatting.',
-    headline: 'From a one-to-one to a roomful.',
-    context:
-      'Private messages and group conversations move at different speeds. Chatopia explores how both can live in a single real-time space.',
-    approach:
-      'The interface brings contacts, direct messages and group rooms together. Socket.IO carries live updates while authenticated access connects people to their own conversations.',
-    detailLabel: 'Project status',
-    detail:
-      'Chatopia is an ongoing product project. The public source includes the conversation views, participant controls and live messaging interface.',
-    stack: ['React', 'TypeScript', 'Socket.IO', 'Supabase', 'Prisma'],
-    source: 'https://github.com/Riseonelimit/Chatopia',
+    type: 'Messaging app',
+    description: 'Direct messages and live group conversations.',
+    href: 'https://github.com/Riseonelimit/Chatopia',
   },
 ]
-
-export const imagePath = (name: string, small = false) =>
-  `${import.meta.env.BASE_URL}images/${name}${small ? '-small' : ''}.webp`

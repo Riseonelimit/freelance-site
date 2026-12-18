@@ -10,9 +10,24 @@ export function StudioDialog({
   className: string
   titleId: string
   onDismiss: () => void
-  children: ReactNode
+  children: (dismiss: () => void) => ReactNode
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const exit = useRef<Animation | null>(null)
+  function dismiss() {
+    const el = dialog.current
+    if (exit.current) return
+    if (!el?.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      onDismiss()
+      return
+    }
+    el.classList.add('is-closing')
+    exit.current = el.animate(
+      [{ transform: getComputedStyle(el).transform }, { transform: 'translateX(103%)' }],
+      { duration: 240, easing: 'cubic-bezier(.52,.02,.82,.55)', fill: 'forwards' },
+    )
+    exit.current.onfinish = onDismiss
+  }
   useLayoutEffect(() => {
     const el = dialog.current
     if (!el) return
@@ -21,6 +36,8 @@ export function StudioDialog({
     el.showModal()
     document.documentElement.style.overflow = 'hidden'
     return () => {
+      exit.current?.cancel()
+      exit.current = null
       el.close()
       document.documentElement.style.overflow = previousOverflow
       if (trigger instanceof HTMLElement && trigger.isConnected)
@@ -34,7 +51,7 @@ export function StudioDialog({
       aria-labelledby={titleId}
       onCancel={(event) => {
         event.preventDefault()
-        onDismiss()
+        dismiss()
       }}
       onClick={(event) => {
         if (event.target !== event.currentTarget) return
@@ -45,10 +62,10 @@ export function StudioDialog({
           event.clientY < box.top ||
           event.clientY > box.bottom
         )
-          onDismiss()
+          dismiss()
       }}
     >
-      {children}
+      {children(dismiss)}
     </dialog>
   )
 }

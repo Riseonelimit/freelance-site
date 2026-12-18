@@ -1,184 +1,156 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Outlet, ScrollRestoration, useLocation, useNavigationType } from 'react-router-dom'
 import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/csr/ArrowUpRight'
-import { ArrowUpIcon } from '@phosphor-icons/react/dist/csr/ArrowUp'
 import { CopySimpleIcon } from '@phosphor-icons/react/dist/csr/CopySimple'
 import { ListIcon } from '@phosphor-icons/react/dist/csr/List'
 import { XIcon } from '@phosphor-icons/react/dist/csr/X'
 import { ContactDialog } from './components/ContactDialog'
-import { SectionLink, StudioMark, copyText, type StartProject } from './components/StudioUI'
+import { SectionLink, copyText, type StartProject } from './components/StudioUI'
 import { studio, type ServiceId } from './content'
 
-const navItems = ['Work', 'Services', 'About'] as const
-
-function Header({ startProject }: { startProject: StartProject }) {
+function Masthead({ startProject }: { startProject: StartProject }) {
   const [menu, setMenu] = useState(false)
-  const [active, setActive] = useState('')
   const header = useRef<HTMLElement>(null)
-  const menuButton = useRef<HTMLButtonElement>(null)
+  const toggle = useRef<HTMLButtonElement>(null)
   const location = useLocation()
-
+  const [view, setView] = useState('services')
   useEffect(() => {
     setMenu(false)
     if (location.pathname !== '/') {
-      setActive(location.pathname.startsWith('/work/') ? 'work' : '')
+      setView(location.pathname.startsWith('/services/') ? 'services' : '')
       return
     }
-    setActive('')
+    const positions = new Map<Element, boolean>()
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id)
-        }
+        entries.forEach((entry) => positions.set(entry.target, entry.isIntersecting))
+        const shown = Array.from(positions)
+          .filter(([, inside]) => inside)
+          .map(([element]) => element.id)
+        const target = location.hash.startsWith('#work-') ? 'work' : location.hash.slice(1)
+        setView(shown.includes(target) ? target : shown[0] || '')
       },
-      { rootMargin: '-16% 0px -66% 0px' },
+      { rootMargin: '-12% 0px -55% 0px' },
     )
-    document.querySelectorAll('[data-navigation]').forEach((section) => observer.observe(section))
+    document.querySelectorAll('[data-navigation]').forEach((element) => observer.observe(element))
     return () => observer.disconnect()
-  }, [location.pathname])
-
+  }, [location.pathname, location.hash])
   useEffect(() => {
     if (!menu) return
-    const dismissOutside = (event: PointerEvent) => {
-      if (!header.current?.contains(event.target as Node)) setMenu(false)
+    const outside = (e: PointerEvent) => {
+      if (!header.current?.contains(e.target as Node)) setMenu(false)
     }
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+    const key = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
         setMenu(false)
-        menuButton.current?.focus()
+        toggle.current?.focus()
       }
     }
-    document.addEventListener('pointerdown', dismissOutside)
-    document.addEventListener('keydown', escape)
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('keydown', key)
     return () => {
-      document.removeEventListener('pointerdown', dismissOutside)
-      document.removeEventListener('keydown', escape)
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('keydown', key)
     }
   }, [menu])
-
   return (
-    <header className="site-header" ref={header}>
-      <div className="shell header-inner">
+    <header className="masthead" ref={header}>
+      <div className="shell masthead-inner">
         <SectionLink
           id="home"
           className="wordmark"
           aria-label="Anand home"
           onClick={() => setMenu(false)}
         >
-          <StudioMark />
-          <span>
-            Anand<span className="wordmark-period">.</span>
+          <span className="fold-mark" aria-hidden="true">
+            <i />
+            <i />
           </span>
+          anand
         </SectionLink>
+        <span className="role-line">
+          Independent designer
+          <br />
+          &amp; developer
+        </span>
         <nav
-          className={'primary-nav' + (menu ? ' is-open' : '')}
-          id="main-nav"
+          id="primary-navigation"
+          className={'main-nav' + (menu ? ' nav-open' : '')}
           aria-label="Main navigation"
         >
-          {navItems.map((label) => (
+          {['Services', 'Work', 'About'].map((label) => (
             <SectionLink
               key={label}
               id={label.toLowerCase()}
-              aria-current={active === label.toLowerCase() ? 'location' : undefined}
+              aria-current={view === label.toLowerCase() ? 'location' : undefined}
               onClick={() => setMenu(false)}
             >
               {label}
             </SectionLink>
           ))}
         </nav>
-        <div className="header-actions">
-          <button
-            className="talk-button"
-            type="button"
-            onClick={() => {
-              setMenu(false)
-              startProject()
-            }}
-          >
-            Let’s talk <ArrowUpRightIcon weight="bold" />
-          </button>
-          <button
-            className="menu-toggle circle-control"
-            ref={menuButton}
-            type="button"
-            aria-label={menu ? 'Close navigation' : 'Open navigation'}
-            aria-controls="main-nav"
-            aria-expanded={menu}
-            onClick={() => setMenu((value) => !value)}
-          >
-            {menu ? <XIcon /> : <ListIcon />}
-          </button>
-        </div>
+        <button
+          className="contact-trigger"
+          type="button"
+          onClick={() => {
+            setMenu(false)
+            startProject()
+          }}
+        >
+          Contact <ArrowUpRightIcon weight="bold" />
+        </button>
+        <button
+          type="button"
+          className="menu-toggle"
+          ref={toggle}
+          aria-label={menu ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={menu}
+          aria-controls="primary-navigation"
+          onClick={() => setMenu(!menu)}
+        >
+          {menu ? <XIcon /> : <ListIcon />}
+        </button>
       </div>
     </header>
   )
 }
 
 function Footer({ startProject }: { startProject: StartProject }) {
-  const [copyStatus, setCopyStatus] = useState('')
+  const [copied, setCopied] = useState('')
   return (
-    <footer id="contact" data-navigation>
-      <div className="contact-banner">
-        <div className="shell contact-inner">
-          <div>
-            <p className="kicker dark-kicker">
-              <span />
-              Get in touch
-            </p>
-            <h2>
-              Have something
-              <br />
-              <em>in mind?</em>
-            </h2>
-          </div>
-          <div className="contact-action">
-            <button type="button" className="button button-dark" onClick={() => startProject()}>
-              Let’s talk <ArrowUpRightIcon weight="bold" />
-            </button>
-            <div className="email-line">
-              <a href={`mailto:${studio.email}`}>{studio.email}</a>
-              <button
-                type="button"
-                aria-label="Copy email address"
-                title="Copy email address"
-                onClick={async () => {
-                  setCopyStatus(
-                    (await copyText(studio.email))
-                      ? 'Email copied.'
-                      : 'Select the email address to copy it.',
-                  )
-                }}
-              >
-                <CopySimpleIcon />
-              </button>
-            </div>
-            <span className="copy-status" role="status">
-              {copyStatus}
-            </span>
-          </div>
-        </div>
-      </div>
-      <div className="shell footer-base">
-        <span>© {new Date().getFullYear()} Anand Sarolkar</span>
-        <div className="footer-social">
-          <a href={studio.github} target="_blank" rel="noreferrer">
-            GitHub <ArrowUpRightIcon />
-          </a>
-          <a href={studio.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn <ArrowUpRightIcon />
-          </a>
-        </div>
-        <button
-          type="button"
-          className="top-link"
-          onClick={() => {
-            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-            window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' })
-            document.getElementById('main-content')?.focus({ preventScroll: true })
-          }}
-        >
-          Back to top <ArrowUpIcon />
+    <footer className="site-footer">
+      <div className="shell footer-inner">
+        <button className="footer-invite" type="button" onClick={() => startProject()}>
+          Start a project <ArrowUpRightIcon />
         </button>
+        <div className="footer-bottom">
+          <div className="footer-email">
+            <a href={'mailto:' + studio.email}>{studio.email}</a>
+            <button
+              type="button"
+              title="Copy email address"
+              aria-label="Copy email address"
+              onClick={async () =>
+                setCopied(
+                  (await copyText(studio.email))
+                    ? 'Email copied.'
+                    : 'Select the address to copy it.',
+                )
+              }
+            >
+              <CopySimpleIcon />
+            </button>
+            <span role="status">{copied}</span>
+          </div>
+          <div className="social-links">
+            <a href={studio.github} target="_blank" rel="noreferrer">
+              GitHub <ArrowUpRightIcon />
+            </a>
+            <a href={studio.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn <ArrowUpRightIcon />
+            </a>
+          </div>
+        </div>
       </div>
     </footer>
   )
@@ -187,66 +159,85 @@ function Footer({ startProject }: { startProject: StartProject }) {
 export default function Layout() {
   const [inquiry, setInquiry] = useState<{ service?: ServiceId } | null>(null)
   const location = useLocation()
-  const navigationType = useNavigationType()
-  const previousPath = useRef(location.pathname)
+  const navType = useNavigationType()
+  const previous = useRef(location.pathname)
+  const shutters = useRef<HTMLDivElement>(null)
   const startProject: StartProject = (service) => setInquiry({ service })
-
   useLayoutEffect(() => {
-    if (previousPath.current !== location.pathname) {
+    const changed = previous.current !== location.pathname
+    if (changed) {
       document.documentElement.classList.remove('section-navigation')
-      if (navigationType !== 'POP' && !location.hash)
+      if (navType !== 'POP' && !location.hash)
         document.getElementById('main-content')?.focus({ preventScroll: true })
+      if (
+        !('startViewTransition' in document) &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        shutters.current
+          ?.querySelectorAll('i')
+          .forEach((strip, i) =>
+            strip.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], {
+              duration: 440,
+              delay: i * 40,
+              easing: 'cubic-bezier(.7,0,.2,1)',
+              fill: 'backwards',
+            }),
+          )
+      }
     }
-    previousPath.current = location.pathname
-    if (navigationType === 'PUSH' && location.hash) {
-      const section = document.getElementById(location.hash.slice(1))
-      const heading = section?.querySelector<HTMLElement>('h3 > button, h1, h2')
+    previous.current = location.pathname
+    if (navType === 'PUSH' && location.hash) {
+      const target = document.getElementById(location.hash.slice(1))
+      const heading = target?.querySelector<HTMLElement>('h1, h2, a')
       if (heading) {
-        if (heading.tagName !== 'BUTTON') heading.tabIndex = -1
+        if (!heading.matches('a')) heading.tabIndex = -1
         heading.focus({ preventScroll: true })
       }
     }
-    const timer = window.setTimeout(
+    const timer = setTimeout(
       () => document.documentElement.classList.remove('section-navigation'),
-      800,
+      900,
     )
-    return () => window.clearTimeout(timer)
-  }, [location, navigationType])
+    return () => clearTimeout(timer)
+  }, [location, navType])
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
+      (entries) =>
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('revealed')
+            entry.target.classList.add('in-view')
             observer.unobserve(entry.target)
           }
-        }
-      },
-      { threshold: 0.07 },
+        }),
+      { threshold: 0.12 },
     )
-    document.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element))
+    document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el))
     return () => observer.disconnect()
   }, [location.pathname])
-
   return (
     <>
       <a
         className="skip-link"
         href="#main-content"
-        onClick={(event) => {
-          event.preventDefault()
+        onClick={(e) => {
+          e.preventDefault()
           document.getElementById('main-content')?.focus()
         }}
       >
         Skip to content
       </a>
-      <Header startProject={startProject} />
+      <Masthead startProject={startProject} />
       <main id="main-content" tabIndex={-1}>
         <Outlet context={{ startProject }} />
       </main>
       <Footer startProject={startProject} />
+      <div className="route-shutters" aria-hidden="true" ref={shutters}>
+        <i />
+        <i />
+        <i />
+      </div>
       {inquiry && (
         <ContactDialog initialService={inquiry.service} onDismiss={() => setInquiry(null)} />
       )}
