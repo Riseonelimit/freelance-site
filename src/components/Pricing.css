@@ -1,0 +1,151 @@
+.pricing-section {
+  background: var(--paper);
+}
+.pricing-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 116px);
+  padding-block: clamp(54px, 6.2vw, 102px);
+}
+.pricing-headline {
+  margin-top: 18px;
+  font: 580 clamp(48px, 5.55vw, 90px) / 0.97 var(--display);
+  font-stretch: 94%;
+  letter-spacing: -0.062em;
+}
+.pricing-headline span {
+  display: block;
+  color: var(--blue);
+}
+.pricing-detail {
+  max-width: 44ch;
+  margin-top: 22px;
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.quote-slip {
+  --slip-stock: #fcfcf5;
+  --slip-pad: clamp(20px, 2.25vw, 36px);
+  position: relative;
+  justify-self: center;
+  width: min(100%, 28rem);
+  margin: 0;
+  background: var(--slip-stock);
+  filter: drop-shadow(0 1px 1px #292f271f) drop-shadow(2px 7px 9px #292f2714);
+}
+.quote-slip::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 6px;
+  background:
+    linear-gradient(135deg, var(--slip-stock) 25%, transparent 25%) 0 0 / 12px 12px repeat-x,
+    linear-gradient(225deg, var(--slip-stock) 25%, transparent 25%) 0 0 / 12px 12px repeat-x;
+  pointer-events: none;
+}
+.quote-entry {
+  padding: var(--slip-pad);
+}
+.quote-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.quote-label label {
+  font: 580 clamp(24px, 2.1vw, 34px) / 1.1 var(--display);
+  letter-spacing: -0.04em;
+}
+.quote-label label span {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font: 500 13px / 1.4 Manrope, Arial, sans-serif;
+  letter-spacing: normal;
+}
+.quote-stamp {
+  display: grid;
+  flex: none;
+  width: clamp(45px, 4.1vw, 65px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 3px double currentColor;
+  border-radius: 50%;
+  color: var(--blue);
+  transform: rotate(9deg);
+}
+.quote-stamp::before {
+  content: '';
+  width: 65%;
+  aspect-ratio: 1;
+  background: currentColor;
+  mask: url('../assets/piggy-bank.svg') center / contain no-repeat;
+}
+.quote-entry input {
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--muted);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+}
+.quote-entry input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.quote-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 16px var(--slip-pad);
+  border-top: 1px dashed var(--rule);
+  color: var(--blue);
+  font: 640 17px / 1.3 var(--display);
+}
+.quote-action svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.22s var(--ease);
+}
+.quote-action:focus-visible {
+  outline-offset: -4px;
+}
+@media (hover: hover) {
+  .quote-action:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+@media (min-width: 761px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .quote-slip {
+    transform: rotate(-1.5deg);
+    transition: transform 0.32s var(--ease);
+  }
+  .quote-slip:is(:hover, :focus-within) {
+    transform: rotate(0);
+  }
+}
+@media (max-width: 760px) {
+  .pricing-inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .pricing-headline {
+    font-size: clamp(39px, 9.5vw, 60px);
+    margin-top: 14px;
+  }
+  .pricing-detail {
+    margin-top: 16px;
+  }
+  .quote-slip {
+    justify-self: start;
+  }
+}

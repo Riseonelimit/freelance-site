@@ -27,6 +27,7 @@ For a production preview, run `npm run build`, then `npm run preview`. Vite writ
 | Homepage and compact work index | [Home](src/pages/Home.tsx) |
 | Interactive process sheet | [Process sheet](src/components/ProcessSheet.tsx) and [fold styles](src/components/ProcessSheet.css) |
 | Ideas bento and visitor’s draft | [Ideas](src/components/Ideas.tsx), [styles](src/components/Ideas.css) and [project examples](src/content.ts) |
+| Pricing copy and budget entry | [Pricing](src/components/Pricing.tsx) and [estimate slip styles](src/components/Pricing.css) |
 | Individual service pages | [Service](src/pages/Service.tsx) |
 | Branding concepts, logo applications and original drawings | [Studies](src/branding/studies.ts), [editable artwork](artwork/branding/masters.mjs) and [exported images](src/assets/branding) |
 | Individual project pages and full-size screen viewer | [Project](src/pages/Project.tsx) and [screenshots](src/assets/work) |

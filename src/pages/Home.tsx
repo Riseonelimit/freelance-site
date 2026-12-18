@@ -5,6 +5,7 @@ import { ArrowRightIcon } from '@phosphor-icons/react/dist/csr/ArrowRight'
 import { PaperSpecimen } from '../components/PaperSpecimen'
 import { ProcessSheet } from '../components/ProcessSheet'
 import { Ideas } from '../components/Ideas'
+import { Pricing } from '../components/Pricing'
 import { useStudio } from '../components/StudioUI'
 import { logoGalleryPath } from '../branding/studies'
 import { projects, services, studio } from '../content'
@@ -167,6 +168,7 @@ export default function Home() {
       <ServiceDesk />
       <ProcessSheet />
       <Ideas />
+      <Pricing />
       <Practice />
     </div>
   )

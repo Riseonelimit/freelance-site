@@ -25,6 +25,7 @@ const sections = [
   ['Services', 'services'],
   ['Process', 'process'],
   ['Ideas', 'ideas'],
+  ['Pricing', 'pricing'],
   ['Work', 'work'],
   ['About', 'about'],
 ] as const
@@ -274,6 +275,7 @@ export default function Layout() {
         <ContactDialog
           initialService={inquiry.service}
           initialNote={inquiry.note}
+          initialBudget={inquiry.budget}
           prompt={inquiry.prompt}
           onDismiss={() => setInquiry(null)}
         />

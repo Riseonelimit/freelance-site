@@ -10,11 +10,13 @@ import { ServiceSelect } from './ServiceSelect'
 export function ContactDialog({
   initialService,
   initialNote = '',
+  initialBudget,
   prompt = 'Tell me about the project',
   onDismiss,
 }: {
   initialService?: ServiceId
   initialNote?: string
+  initialBudget?: string
   prompt?: string
   onDismiss: () => void
 }) {
@@ -22,10 +24,20 @@ export function ContactDialog({
   const [service, setService] = useState<string>(initialService || '')
   const [name, setName] = useState('')
   const [note, setNote] = useState(initialNote)
+  const [budget, setBudget] = useState(initialBudget ?? '')
   const [status, setStatus] = useState('')
+  const isQuote = initialBudget !== undefined
   const topic = services.find((item) => item.id === service)?.title || 'Freelance project'
-  const subject = topic + ' enquiry' + (name.trim() ? ' from ' + name.trim() : '')
-  const brief = ['Hi Anand,', note.trim(), 'Project focus: ' + topic, name.trim()]
+  const subject =
+    topic + (isQuote ? ' quote request' : ' enquiry') + (name.trim() ? ' from ' + name.trim() : '')
+  const brief = [
+    'Hi Anand,',
+    isQuote && 'I’d like a quote for this project.',
+    note.trim(),
+    'Project focus: ' + topic,
+    budget.trim() && 'Budget: ' + budget.trim(),
+    name.trim(),
+  ]
     .filter(Boolean)
     .join('\n\n')
   function validNote() {
@@ -61,7 +73,7 @@ export function ContactDialog({
               <XIcon />
             </button>
           </div>
-          <h2 id="inquiry-title">Project enquiry</h2>
+          <h2 id="inquiry-title">{isQuote ? 'Ask for a quote' : 'Project enquiry'}</h2>
           <form onSubmit={openDraft}>
             <label>
               Your name <span>(optional)</span>
@@ -74,6 +86,20 @@ export function ContactDialog({
               />
             </label>
             <ServiceSelect variant="enquiry" value={service} onChange={setService} />
+            {isQuote && (
+              <label>
+                Your budget <span>(optional)</span>
+                <input
+                  name="budget"
+                  value={budget}
+                  maxLength={100}
+                  onChange={(e) => {
+                    setBudget(e.target.value)
+                    setStatus('')
+                  }}
+                />
+              </label>
+            )}
             <label>
               {prompt}
               <textarea

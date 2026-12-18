@@ -5,6 +5,7 @@ import type { Service, ServiceId } from '../content'
 export interface BriefSeed {
   note?: string
   prompt?: string
+  budget?: string
 }
 export type StartProject = (service?: ServiceId, brief?: BriefSeed) => void
 export interface StudioContext {
