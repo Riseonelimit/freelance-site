@@ -7,6 +7,13 @@ export const studio = {
 
 export type ServiceId = 'web' | 'brand' | 'content' | 'apps'
 
+export const processStages = ['Bring the problem', 'Try a first version', 'Take it over'] as const
+
+interface ProcessExample {
+  item: string
+  example: string
+}
+
 export interface Service {
   id: ServiceId
   short: string
@@ -14,6 +21,7 @@ export interface Service {
   intro: string
   enquiry: string
   outputs: [string, string, string]
+  process: [ProcessExample, ProcessExample, ProcessExample]
   scope: [string, string][]
 }
 
@@ -26,6 +34,23 @@ export const services: Service[] = [
       'I design and build websites where people can see your work, book a visit or buy what you sell.',
     enquiry: 'Discuss a website',
     outputs: ['Site structure', 'Interface design', 'Responsive build'],
+    process: [
+      {
+        item: 'Your current booking page',
+        example:
+          '“People call my clinic just to book a visit.” You send the current link, and we agree on what the new site needs to do.',
+      },
+      {
+        item: 'A booking flow to try',
+        example:
+          'You tap through a booking flow on your own phone and give feedback while it’s easy to change.',
+      },
+      {
+        item: 'Your site and walkthrough',
+        example:
+          'You get the finished site and a walkthrough showing how to update your hours and booking link yourself.',
+      },
+    ],
     scope: [
       [
         'Launch a first site',
@@ -49,6 +74,23 @@ export const services: Service[] = [
       'I draw the mark, choose the type and put them to work across your site, packaging or next launch.',
     enquiry: 'Discuss an identity',
     outputs: ['Logo & wordmark', 'Type & colour', 'Editable templates'],
+    process: [
+      {
+        item: 'Your current label',
+        example:
+          '“Our coffee bags look like they come from three different roasters.” Send a photo of the shelf so we can see what customers see.',
+      },
+      {
+        item: 'A label at actual size',
+        example:
+          'Print a first label and wrap it around a bag. We check whether the name and roast are easy to pick out from a few steps away.',
+      },
+      {
+        item: 'Editable packaging files',
+        example:
+          'Your printer gets the finished artwork. You get an editable label and a type guide so you can add the next roast yourself.',
+      },
+    ],
     scope: [
       [
         'Find the visual direction',
@@ -72,6 +114,23 @@ export const services: Service[] = [
       'I turn what you know about your business into launch copy, social posts and campaign layouts you can use again.',
     enquiry: 'Discuss content',
     outputs: ['Story & copy', 'Campaign layouts', 'Social templates'],
+    process: [
+      {
+        item: 'A workshop announcement',
+        example:
+          '“I’m running a pottery class and keep getting the same questions.” Send the details and a studio photo so we can shape the invitation.',
+      },
+      {
+        item: 'A first post and caption',
+        example:
+          'Read a draft on your phone. Can someone see what they’ll make, when to come and how to book? We edit it together.',
+      },
+      {
+        item: 'A reusable post layout',
+        example:
+          'You get the ready-to-post artwork, caption and editable layout. Swap in the next date and photo when another class opens.',
+      },
+    ],
     scope: [
       [
         'Shape the story',
@@ -95,6 +154,23 @@ export const services: Service[] = [
       'I connect the apps you already use or build a tool for the job, from a personal tracker to a team booking system.',
     enquiry: 'Discuss a tool',
     outputs: ['Workflow design', 'Custom software', 'App integrations'],
+    process: [
+      {
+        item: 'The order you copy twice',
+        example:
+          '“Every order lands in a form, then I type it into a packing list.” Walk me through one order using the tools you already have.',
+      },
+      {
+        item: 'One connected order',
+        example:
+          'Send a test order and watch it appear on the packing list. Then change the quantity to check how the update reaches your team.',
+      },
+      {
+        item: 'A working order flow',
+        example:
+          'You get the connection in your own accounts and a walkthrough of how to change a field or retry an order that didn’t go through.',
+      },
+    ],
     scope: [
       [
         'Connect existing apps',

@@ -1,9 +1,15 @@
 import type { ComponentProps } from 'react'
 import { Link, useLocation, useOutletContext } from 'react-router-dom'
-import type { ServiceId } from '../content'
+import type { Service, ServiceId } from '../content'
 
 export type StartProject = (service?: ServiceId) => void
-export const useStartProject = () => useOutletContext<{ startProject: StartProject }>().startProject
+export interface StudioContext {
+  startProject: StartProject
+  activeService: Service
+  selectService: (service: Service) => void
+}
+
+export const useStudio = () => useOutletContext<StudioContext>()
 
 export function SectionLink({
   id,

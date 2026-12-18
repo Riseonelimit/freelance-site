@@ -1,9 +1,10 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, type CSSProperties } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/csr/ArrowUpRight'
 import { PaperSpecimen } from '../components/PaperSpecimen'
-import { useStartProject } from '../components/StudioUI'
-import { projects, services, studio, type Service } from '../content'
+import { ProcessSheet } from '../components/ProcessSheet'
+import { useStudio } from '../components/StudioUI'
+import { projects, services, studio } from '../content'
 
 function ServiceWord({ label }: { label: string }) {
   return (
@@ -24,8 +25,7 @@ function ServiceWord({ label }: { label: string }) {
 }
 
 function ServiceDesk() {
-  const [active, setActive] = useState<Service>(services[0])
-  const startProject = useStartProject()
+  const { activeService: active, selectService, startProject } = useStudio()
   return (
     <section className="desk" id="services" data-navigation aria-labelledby="desk-title">
       <div className="shell desk-grid">
@@ -41,9 +41,9 @@ function ServiceDesk() {
                 className={'service-link' + (service.id === active.id ? ' is-current' : '')}
                 style={{ '--order': i } as CSSProperties}
                 onPointerEnter={(event) => {
-                  if (event.pointerType !== 'touch') setActive(service)
+                  if (event.pointerType !== 'touch') selectService(service)
                 }}
-                onFocus={() => setActive(service)}
+                onFocus={() => selectService(service)}
               >
                 <span
                   className="service-word"
@@ -139,6 +139,7 @@ export default function Home() {
   return (
     <div id="home" className="home-page">
       <ServiceDesk />
+      <ProcessSheet />
       <Practice />
     </div>
   )

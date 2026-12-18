@@ -5,8 +5,8 @@ import { CopySimpleIcon } from '@phosphor-icons/react/dist/csr/CopySimple'
 import { ListIcon } from '@phosphor-icons/react/dist/csr/List'
 import { XIcon } from '@phosphor-icons/react/dist/csr/X'
 import { ContactDialog } from './components/ContactDialog'
-import { SectionLink, copyText, type StartProject } from './components/StudioUI'
-import { studio, type ServiceId } from './content'
+import { SectionLink, copyText, type StartProject, type StudioContext } from './components/StudioUI'
+import { services, studio, type ServiceId } from './content'
 
 function Masthead({ startProject }: { startProject: StartProject }) {
   const [menu, setMenu] = useState(false)
@@ -78,7 +78,7 @@ function Masthead({ startProject }: { startProject: StartProject }) {
           className={'main-nav' + (menu ? ' nav-open' : '')}
           aria-label="Main navigation"
         >
-          {['Services', 'Work', 'About'].map((label) => (
+          {['Services', 'Process', 'Work', 'About'].map((label) => (
             <SectionLink
               key={label}
               id={label.toLowerCase()}
@@ -158,6 +158,7 @@ function Footer({ startProject }: { startProject: StartProject }) {
 
 export default function Layout() {
   const [inquiry, setInquiry] = useState<{ service?: ServiceId } | null>(null)
+  const [activeService, selectService] = useState(services[0])
   const location = useLocation()
   const navType = useNavigationType()
   const previous = useRef(location.pathname)
@@ -230,7 +231,7 @@ export default function Layout() {
       </a>
       <Masthead startProject={startProject} />
       <main id="main-content" tabIndex={-1}>
-        <Outlet context={{ startProject }} />
+        <Outlet context={{ startProject, activeService, selectService } satisfies StudioContext} />
       </main>
       <Footer startProject={startProject} />
       <div className="route-shutters" aria-hidden="true" ref={shutters}>

@@ -1,6 +1,6 @@
 # Anand Sarolkar · Freelance design & development
 
-A React and TypeScript portfolio for commissioning websites, brand identities, content and custom software. Visitors can explore each service, turn its interactive paper sample over to see the deliverables, and start a project enquiry.
+A React and TypeScript portfolio for commissioning websites, brand identities, content and custom software. Visitors can explore each service, turn its paper sample over to see the deliverables, and open three folds to follow an example from the first brief to handover.
 
 ![Anand’s service index and interactive cobalt paper print](docs/preview.webp)
 
@@ -19,8 +19,9 @@ For a production preview, run `npm run build`, then `npm run preview`. Vite writ
 
 | What to edit | Source |
 | --- | --- |
-| Services, deliverables, project links and contact details | [Content](src/content.ts) |
+| Services, deliverables, process examples, project links and contact details | [Content](src/content.ts) |
 | Homepage and compact work index | [Home](src/pages/Home.tsx) |
+| Interactive process sheet | [Process sheet](src/components/ProcessSheet.tsx) and [fold styles](src/components/ProcessSheet.css) |
 | Individual service pages | [Service](src/pages/Service.tsx) |
 | Printed artwork and folding motion | [Print designs](src/components/specimenPrint.ts) and [paper renderer](src/components/paperRenderer.ts) |
 | Typography, breakpoints and page transitions | [Styles](src/styles.css) |

@@ -3,17 +3,20 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowLeftIcon } from '@phosphor-icons/react/dist/csr/ArrowLeft'
 import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/csr/ArrowUpRight'
 import { PaperSpecimen } from '../components/PaperSpecimen'
-import { SectionLink, useStartProject } from '../components/StudioUI'
+import { SectionLink, useStudio } from '../components/StudioUI'
 import { services } from '../content'
 import { NotFound } from './Project'
 
 export default function ServicePage() {
   const { id } = useParams()
   const service = services.find((item) => item.id === id)
-  const startProject = useStartProject()
+  const { startProject, selectService } = useStudio()
   useEffect(() => {
-    if (service) document.title = service.title + ' | Anand Sarolkar'
-  }, [service])
+    if (service) {
+      selectService(service)
+      document.title = service.title + ' | Anand Sarolkar'
+    }
+  }, [service, selectService])
   if (!service) return <NotFound />
   return (
     <article key={service.id} className="service-page">

@@ -10,6 +10,7 @@ export function PaperSpecimen({ service }: { service: Service }) {
   const [backFor, setBackFor] = useState<string | null>(null)
   const [fallback, setFallback] = useState(false)
   const back = backFor === service.id
+  const action = back ? 'Show front' : 'See what’s included'
   useLayoutEffect(() => setBackFor(null), [service.id])
   useLayoutEffect(() => {
     if (!canvas.current) return
@@ -30,7 +31,7 @@ export function PaperSpecimen({ service }: { service: Service }) {
         type="button"
         className="paper-control"
         aria-pressed={back}
-        aria-label={(back ? 'Show front' : 'Turn sheet') + ' for ' + service.short}
+        aria-label={action + ' for ' + service.short}
         onClick={() => setBackFor(back ? null : service.id)}
         onPointerMove={(event) => {
           if (event.pointerType === 'touch') return
@@ -50,7 +51,7 @@ export function PaperSpecimen({ service }: { service: Service }) {
         )}
         <span className="paper-tool" aria-hidden="true">
           <ArrowsClockwiseIcon />
-          {back ? 'Show front' : 'Turn sheet'}
+          {action}
         </span>
       </button>
       <span className="visually-hidden" role="status">
