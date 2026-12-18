@@ -8,15 +8,19 @@ import { StudioDialog } from './StudioDialog'
 
 export function ContactDialog({
   initialService,
+  initialNote = '',
+  prompt = 'Tell me about the project',
   onDismiss,
 }: {
   initialService?: ServiceId
+  initialNote?: string
+  prompt?: string
   onDismiss: () => void
 }) {
   const noteField = useRef<HTMLTextAreaElement>(null)
   const [service, setService] = useState<string>(initialService || '')
   const [name, setName] = useState('')
-  const [note, setNote] = useState('')
+  const [note, setNote] = useState(initialNote)
   const [status, setStatus] = useState('')
   const topic = services.find((item) => item.id === service)?.title || 'Freelance project'
   const subject = topic + ' enquiry' + (name.trim() ? ' from ' + name.trim() : '')
@@ -80,7 +84,7 @@ export function ContactDialog({
               </select>
             </label>
             <label>
-              Tell me about the project
+              {prompt}
               <textarea
                 name="brief"
                 rows={4}

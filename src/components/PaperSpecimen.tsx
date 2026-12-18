@@ -51,7 +51,7 @@ export function PaperSpecimen({ service }: { service: Service }) {
         )}
         <span className="paper-tool" aria-hidden="true">
           <ArrowsClockwiseIcon />
-          {action}
+          <span>{action}</span>
         </span>
       </button>
       <span className="visually-hidden" role="status">

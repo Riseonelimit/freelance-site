@@ -1,12 +1,13 @@
-import { Fragment, useState } from 'react'
+import { Fragment, useState, type CSSProperties } from 'react'
 import { CaretDownIcon } from '@phosphor-icons/react/dist/csr/CaretDown'
 import { processStages, services } from '../content'
+import { FoldIllustration } from './FoldIllustration'
 import { useStudio } from './StudioUI'
 import './ProcessSheet.css'
 
 export function ProcessSheet() {
   const { activeService, selectService } = useStudio()
-  const [openFold, setOpenFold] = useState<number | null>(0)
+  const [openFold, setOpenFold] = useState<number | null>(null)
 
   return (
     <section
@@ -18,6 +19,7 @@ export function ProcessSheet() {
       <div className="shell process-inner">
         <header className="process-header">
           <h2 id="process-title">How we’d work together</h2>
+          <p>Open a fold to follow a project.</p>
           <label className="process-picker">
             Example for
             <span>
@@ -38,36 +40,40 @@ export function ProcessSheet() {
             </span>
           </label>
         </header>
-
-        <div className="process-leaflet">
-          {processStages.map((title, index) => {
-            const expanded = openFold === index
+        <div className="foldout">
+          {processStages.map((stage, index) => {
+            const open = openFold === index
             const sample = activeService.process[index]
+            const position = { '--column': index + 1 } as CSSProperties
             const titleId = 'fold-title-' + index
-            const panelId = 'fold-example-' + index
+            const exampleId = 'fold-example-' + index
             return (
-              <Fragment key={title}>
-                <h3 className="fold-heading" style={{ gridColumn: index + 1 }}>
+              <Fragment key={stage}>
+                <h3 className="foldout-leaf" data-leaf={index} style={position}>
                   <button
-                    type="button"
                     className="fold-button"
-                    aria-expanded={expanded}
-                    aria-controls={panelId}
-                    onClick={() => setOpenFold(expanded ? null : index)}
+                    type="button"
+                    aria-expanded={open}
+                    aria-controls={exampleId}
+                    onClick={() => setOpenFold(open ? null : index)}
                   >
-                    <span id={titleId} className="fold-title">
-                      {title}
+                    <span className="leaf-caption">
+                      <span id={titleId}>{stage}</span>
+                      <span className="leaf-sign" aria-hidden="true" />
                     </span>
-                    <span className="fold-sign" aria-hidden="true" />
-                    <span className="fold-item">{sample.item}</span>
+                    <span className="leaf-item">{sample.item}</span>
+                    <span className="leaf-impression">
+                      <FoldIllustration stage={index} />
+                    </span>
                   </button>
                 </h3>
                 <div
-                  className="fold-example"
-                  id={panelId}
+                  id={exampleId}
                   role="region"
                   aria-labelledby={titleId}
-                  hidden={!expanded}
+                  hidden={!open}
+                  className="fold-example"
+                  style={position}
                 >
                   <p>{sample.example}</p>
                 </div>

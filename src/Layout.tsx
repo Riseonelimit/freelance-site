@@ -5,8 +5,22 @@ import { CopySimpleIcon } from '@phosphor-icons/react/dist/csr/CopySimple'
 import { ListIcon } from '@phosphor-icons/react/dist/csr/List'
 import { XIcon } from '@phosphor-icons/react/dist/csr/X'
 import { ContactDialog } from './components/ContactDialog'
-import { SectionLink, copyText, type StartProject, type StudioContext } from './components/StudioUI'
+import {
+  SectionLink,
+  copyText,
+  type BriefSeed,
+  type StartProject,
+  type StudioContext,
+} from './components/StudioUI'
 import { services, studio, type ServiceId } from './content'
+
+const sections = [
+  ['Services', 'services'],
+  ['Process', 'process'],
+  ['Try a fix', 'closing-desk'],
+  ['Work', 'work'],
+  ['About', 'about'],
+] as const
 
 function Masthead({ startProject }: { startProject: StartProject }) {
   const [menu, setMenu] = useState(false)
@@ -78,11 +92,11 @@ function Masthead({ startProject }: { startProject: StartProject }) {
           className={'main-nav' + (menu ? ' nav-open' : '')}
           aria-label="Main navigation"
         >
-          {['Services', 'Process', 'Work', 'About'].map((label) => (
+          {sections.map(([label, id]) => (
             <SectionLink
               key={label}
-              id={label.toLowerCase()}
-              aria-current={view === label.toLowerCase() ? 'location' : undefined}
+              id={id}
+              aria-current={view === id ? 'location' : undefined}
               onClick={() => setMenu(false)}
             >
               {label}
@@ -157,13 +171,13 @@ function Footer({ startProject }: { startProject: StartProject }) {
 }
 
 export default function Layout() {
-  const [inquiry, setInquiry] = useState<{ service?: ServiceId } | null>(null)
+  const [inquiry, setInquiry] = useState<({ service?: ServiceId } & BriefSeed) | null>(null)
   const [activeService, selectService] = useState(services[0])
   const location = useLocation()
   const navType = useNavigationType()
   const previous = useRef(location.pathname)
   const shutters = useRef<HTMLDivElement>(null)
-  const startProject: StartProject = (service) => setInquiry({ service })
+  const startProject: StartProject = (service, brief) => setInquiry({ service, ...brief })
   useLayoutEffect(() => {
     const changed = previous.current !== location.pathname
     if (changed) {
@@ -189,7 +203,9 @@ export default function Layout() {
     previous.current = location.pathname
     if (navType === 'PUSH' && location.hash) {
       const target = document.getElementById(location.hash.slice(1))
-      const heading = target?.querySelector<HTMLElement>('h1, h2, a')
+      const heading =
+        target?.querySelector<HTMLElement>('h1, h2, a') ??
+        (target?.hasAttribute('tabindex') ? target : null)
       if (heading) {
         if (!heading.matches('a')) heading.tabIndex = -1
         heading.focus({ preventScroll: true })
@@ -240,7 +256,12 @@ export default function Layout() {
         <i />
       </div>
       {inquiry && (
-        <ContactDialog initialService={inquiry.service} onDismiss={() => setInquiry(null)} />
+        <ContactDialog
+          initialService={inquiry.service}
+          initialNote={inquiry.note}
+          prompt={inquiry.prompt}
+          onDismiss={() => setInquiry(null)}
+        />
       )}
       <ScrollRestoration />
     </>

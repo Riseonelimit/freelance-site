@@ -2,7 +2,11 @@ import type { ComponentProps } from 'react'
 import { Link, useLocation, useOutletContext } from 'react-router-dom'
 import type { Service, ServiceId } from '../content'
 
-export type StartProject = (service?: ServiceId) => void
+export interface BriefSeed {
+  note?: string
+  prompt?: string
+}
+export type StartProject = (service?: ServiceId, brief?: BriefSeed) => void
 export interface StudioContext {
   startProject: StartProject
   activeService: Service

@@ -248,6 +248,7 @@ main:focus,
 }
 .main-nav a {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   position: relative;
   min-height: 44px;
@@ -400,7 +401,7 @@ main:focus,
 .paper-canvas {
   display: block;
   width: 100%;
-  height: calc(100% - 12px);
+  height: calc(100% - 18px);
 }
 .paper-tool {
   position: absolute;
@@ -409,11 +410,15 @@ main:focus,
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: var(--muted);
-  font-size: 11px;
+  color: var(--ink);
+  font-size: 12px;
   font-weight: 620;
   min-height: 23px;
   padding: 1px 3px;
+}
+.paper-tool > span {
+  border-bottom: 1px solid currentColor;
+  line-height: 1.4;
 }
 .paper-tool svg {
   width: 15px;
@@ -995,6 +1000,11 @@ main:focus,
   }
   .practice-grid {
     gap: 45px;
+  }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .role-line {
+    display: none;
   }
 }
 @media (max-width: 760px) {

@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation } from 'react-router-dom'
 import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/csr/ArrowUpRight'
 import { PaperSpecimen } from '../components/PaperSpecimen'
 import { ProcessSheet } from '../components/ProcessSheet'
+import { ClosingDesk } from '../components/ClosingDesk'
 import { useStudio } from '../components/StudioUI'
 import { projects, services, studio } from '../content'
 
@@ -140,6 +141,7 @@ export default function Home() {
     <div id="home" className="home-page">
       <ServiceDesk />
       <ProcessSheet />
+      <ClosingDesk />
       <Practice />
     </div>
   )
