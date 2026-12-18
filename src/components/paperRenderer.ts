@@ -129,7 +129,7 @@ export function attachPaper(canvas: HTMLCanvasElement, initial: Service) {
   let current = initial,
     requested = initial,
     changeStart: number | null = null
-  let face = 0,
+  let turn = 0,
     desiredFace = 0,
     px = 0,
     py = 0,
@@ -152,12 +152,14 @@ export function attachPaper(canvas: HTMLCanvasElement, initial: Service) {
   function draw(time: number) {
     frame = 0
     const reduced = motion.matches
-    const dt = clamp((time - previous) / 1000, 0.008, 0.06)
+    const dt = clamp((time - previous) / 1000, 0, 0.06)
     previous = time
     const ease = reduced ? 1 : 1 - Math.exp(-dt * 11)
     px += (desiredX - px) * ease
     py += (desiredY - py) * ease
-    face += (desiredFace - face) * ease
+    const turnStep = dt / 0.58
+    turn = reduced ? desiredFace : turn + clamp(desiredFace - turn, -turnStep, turnStep)
+    const face = turn * turn * (3 - 2 * turn)
     scroll += (desiredScroll - scroll) * ease
     let squeeze = 0
     if (changeStart !== null) {
@@ -221,7 +223,7 @@ export function attachPaper(canvas: HTMLCanvasElement, initial: Service) {
     const unsettled =
       Math.abs(px - desiredX) +
       Math.abs(py - desiredY) +
-      Math.abs(face - desiredFace) +
+      Math.abs(turn - desiredFace) +
       Math.abs(scroll - desiredScroll)
     if (changeStart !== null || intro < 1 || unsettled > 0.0009) wake()
   }

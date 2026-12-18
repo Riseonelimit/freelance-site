@@ -1,16 +1,41 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowsClockwiseIcon } from '@phosphor-icons/react/dist/csr/ArrowsClockwise'
 import type { Service } from '../content'
 import { attachPaper } from './paperRenderer'
 
 export function PaperSpecimen({ service }: { service: Service }) {
+  const card = useRef<HTMLButtonElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const renderer = useRef<ReturnType<typeof attachPaper>>(null)
   const initial = useRef(service)
+  const outputsId = useId()
   const [backFor, setBackFor] = useState<string | null>(null)
+  const [turn, setTurn] = useState<'waiting' | 'automatic' | 'manual'>('waiting')
+  const [inView, setInView] = useState(false)
   const [fallback, setFallback] = useState(false)
   const back = backFor === service.id
-  const action = back ? 'Show front' : 'See what’s included'
+  const action = back ? 'Flip back' : 'See what’s included'
+  const waiting = turn === 'waiting'
+
+  useEffect(() => {
+    if (!waiting || !card.current) return
+    let visible = false
+    const sync = () => setInView(visible && !document.hidden)
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.intersectionRatio >= 0.5
+        sync()
+      },
+      { threshold: 0.5, rootMargin: '-64px 0px 0px' },
+    )
+    observer.observe(card.current)
+    document.addEventListener('visibilitychange', sync)
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', sync)
+    }
+  }, [waiting])
+
   useLayoutEffect(() => setBackFor(null), [service.id])
   useLayoutEffect(() => {
     if (!canvas.current) return
@@ -25,14 +50,34 @@ export function PaperSpecimen({ service }: { service: Service }) {
   useLayoutEffect(() => {
     renderer.current?.update(service, back)
   }, [service, back])
+
+  function revealBack() {
+    if (
+      !waiting ||
+      !inView ||
+      document.hidden ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
+      return
+    setTurn('automatic')
+    setBackFor(service.id)
+  }
+
   return (
     <div className="specimen">
       <button
+        ref={card}
         type="button"
         className="paper-control"
         aria-pressed={back}
-        aria-label={action + ' for ' + service.short}
-        onClick={() => setBackFor(back ? null : service.id)}
+        aria-label={
+          back ? 'Flip back to the artwork for ' + service.short : action + ' for ' + service.short
+        }
+        aria-describedby={back ? outputsId : undefined}
+        onClick={() => {
+          setTurn('manual')
+          setBackFor(back ? null : service.id)
+        }}
         onPointerMove={(event) => {
           if (event.pointerType === 'touch') return
           const b = event.currentTarget.getBoundingClientRect()
@@ -50,11 +95,19 @@ export function PaperSpecimen({ service }: { service: Service }) {
           </span>
         )}
         <span className="paper-tool" aria-hidden="true">
-          <ArrowsClockwiseIcon />
+          <ArrowsClockwiseIcon weight="bold" />
           <span>{action}</span>
+          {waiting && inView && (
+            <span key={service.id} className="paper-turn-cue" onAnimationEnd={revealBack} />
+          )}
         </span>
       </button>
-      <span className="visually-hidden" role="status">
+      <span
+        id={outputsId}
+        className="visually-hidden"
+        role="status"
+        aria-live={turn === 'automatic' ? 'off' : 'polite'}
+      >
         {back ? service.outputs.join(', ') : ''}
       </span>
     </div>

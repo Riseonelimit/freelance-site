@@ -1,6 +1,6 @@
 # Anand Sarolkar · Freelance design & development
 
-A React and TypeScript portfolio for commissioning websites, brand identities, content and custom software. Visitors can explore each service, turn its paper sample over to see the deliverables, and open three folds to follow an example from the first brief to handover.
+A React and TypeScript portfolio for commissioning websites, brand identities, content and custom software. The hero’s paper sample turns once after 3.5 seconds in view to show what’s included. Visitors can flip it themselves at any time, and open three folds to follow an example from the first brief to handover.
 
 The **Ideas I’ve worked on** bento pairs everyday questions with screenshots. Each example and each entry under **Previous work** opens a project page inside the portfolio, with a full-size screen preview. Visitors can add, edit or remove a private idea on their device and carry it into an email enquiry to Anand.
 
