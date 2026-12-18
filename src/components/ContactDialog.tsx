@@ -20,6 +20,7 @@ export function ContactDialog({
   prompt?: string
   onDismiss: () => void
 }) {
+  const nameField = useRef<HTMLInputElement>(null)
   const noteField = useRef<HTMLTextAreaElement>(null)
   const [service, setService] = useState<string>(initialService || '')
   const [name, setName] = useState('')
@@ -28,19 +29,24 @@ export function ContactDialog({
   const [status, setStatus] = useState('')
   const isQuote = initialBudget !== undefined
   const topic = services.find((item) => item.id === service)?.title || 'Freelance project'
-  const subject =
-    topic + (isQuote ? ' quote request' : ' enquiry') + (name.trim() ? ' from ' + name.trim() : '')
+  const senderName = name.trim()
+  const subject = topic + (isQuote ? ' quote request from ' : ' enquiry from ') + senderName
   const brief = [
     'Hi Anand,',
     isQuote && 'I’d like a quote for this project.',
     note.trim(),
     'Project focus: ' + topic,
     budget.trim() && 'Budget: ' + budget.trim(),
-    name.trim(),
+    senderName,
   ]
     .filter(Boolean)
     .join('\n\n')
-  function validNote() {
+  function validBrief() {
+    if (!senderName) {
+      nameField.current?.setCustomValidity('Enter your name.')
+      nameField.current?.reportValidity()
+      return false
+    }
     if (note.trim()) return true
     noteField.current?.setCustomValidity('Add a few words about your project.')
     noteField.current?.reportValidity()
@@ -48,7 +54,7 @@ export function ContactDialog({
   }
   function openDraft(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    if (!validNote()) return
+    if (!validBrief()) return
     window.location.href =
       'mailto:' +
       studio.email +
@@ -76,13 +82,19 @@ export function ContactDialog({
           <h2 id="inquiry-title">{isQuote ? 'Ask for a quote' : 'Project enquiry'}</h2>
           <form onSubmit={openDraft}>
             <label>
-              Your name <span>(optional)</span>
+              Your name
               <input
                 name="name"
                 autoComplete="name"
+                required
+                ref={nameField}
                 value={name}
                 maxLength={100}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => {
+                  e.target.setCustomValidity('')
+                  setName(e.target.value)
+                  setStatus('')
+                }}
               />
             </label>
             <ServiceSelect variant="enquiry" value={service} onChange={setService} />
@@ -124,7 +136,7 @@ export function ContactDialog({
                 className="line-link"
                 type="button"
                 onClick={async () => {
-                  if (validNote())
+                  if (validBrief())
                     setStatus(
                       (await copyText(brief))
                         ? 'Project brief copied.'
