@@ -1,6 +1,7 @@
 import { useEffect, type CSSProperties } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/csr/ArrowUpRight'
+import { ArrowRightIcon } from '@phosphor-icons/react/dist/csr/ArrowRight'
 import { PaperSpecimen } from '../components/PaperSpecimen'
 import { ProcessSheet } from '../components/ProcessSheet'
 import { Ideas } from '../components/Ideas'
@@ -114,11 +115,21 @@ function Practice() {
           <ul className="work-index">
             {projects.map((project) => (
               <li key={project.slug} id={'work-' + project.slug}>
-                <a href={project.href} target="_blank" rel="noreferrer" title={project.description}>
-                  <span className="work-name">{project.name}</span>
-                  <span className="work-kind">{project.type}</span>
-                  <ArrowUpRightIcon />
-                </a>
+                <Link to={'/work/' + project.slug} viewTransition>
+                  <img
+                    className="work-thumb"
+                    src={project.preview.thumb}
+                    width={680}
+                    height={420}
+                    loading="lazy"
+                    alt=""
+                  />
+                  <span className="work-info">
+                    <span className="work-name">{project.name}</span>
+                    <span className="work-kind">{project.type}</span>
+                  </span>
+                  <ArrowRightIcon aria-hidden="true" />
+                </Link>
               </li>
             ))}
           </ul>

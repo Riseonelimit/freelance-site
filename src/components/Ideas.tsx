@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/csr/ArrowUpRight'
-import { LightningIcon } from '@phosphor-icons/react/dist/csr/Lightning'
-import { MapPinIcon } from '@phosphor-icons/react/dist/csr/MapPin'
+import { ArrowRightIcon } from '@phosphor-icons/react/dist/csr/ArrowRight'
+import { Link } from 'react-router-dom'
 import { PlusIcon } from '@phosphor-icons/react/dist/csr/Plus'
 import { projects } from '../content'
 import { useStudio } from './StudioUI'
@@ -168,41 +168,6 @@ function YourIdea() {
   )
 }
 
-const prints = {
-  referral: (
-    <div className="idea-referral">
-      <div className="idea-map">
-        <i />
-        <MapPinIcon weight="fill" />
-      </div>
-      <div className="visit-card">
-        <span className="visit-cross" />
-        <span>Home visits</span>
-        <small>Physio Durvesh · Pune</small>
-      </div>
-    </div>
-  ),
-  ticket: (
-    <div className="idea-ticket">
-      <span className="ticket-stub">
-        <LightningIcon weight="fill" />
-      </span>
-      <span className="ticket-face">
-        Slot reserved
-        <i />
-      </span>
-    </div>
-  ),
-  journal: (
-    <div className="idea-journal">
-      <span className="journal-page" />
-      <span className="journal-page journal-recto">
-        <i />
-      </span>
-    </div>
-  ),
-}
-
 export function Ideas() {
   return (
     <section id="ideas" className="ideas-section" data-navigation aria-labelledby="ideas-title">
@@ -211,19 +176,32 @@ export function Ideas() {
         <div className="ideas-grid">
           <YourIdea />
           {projects.map(
-            ({ slug, name, href, idea }) =>
+            ({ slug, name, preview, idea }) =>
               idea && (
-                <article key={slug} className={'idea-example idea-' + idea.print + '-tile'}>
-                  <div className="idea-art" aria-hidden="true">
-                    {prints[idea.print]}
-                  </div>
-                  <div className="idea-example-copy">
-                    <h3>{idea.question}</h3>
-                    <p>{idea.answer}</p>
-                    <a className="idea-source" href={href} target="_blank" rel="noreferrer">
-                      {name} <ArrowUpRightIcon aria-hidden="true" />
-                    </a>
-                  </div>
+                <article key={slug} className="idea-example" data-project={slug}>
+                  <Link
+                    className="idea-card-link"
+                    to={'/work/' + slug}
+                    state={{ from: 'ideas' }}
+                    viewTransition
+                    aria-label={'View ' + name}
+                  >
+                    <img
+                      className="idea-screen"
+                      src={preview.thumb}
+                      width={680}
+                      height={420}
+                      alt=""
+                      loading="lazy"
+                    />
+                    <div className="idea-example-copy">
+                      <h3>{idea.question}</h3>
+                      <p>{idea.answer}</p>
+                      <span className="idea-source">
+                        View {name} <ArrowRightIcon aria-hidden="true" />
+                      </span>
+                    </div>
+                  </Link>
                 </article>
               ),
           )}

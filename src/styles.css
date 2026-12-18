@@ -511,13 +511,20 @@ main:focus,
 }
 .work-index a {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: clamp(62px, 6vw, 94px) minmax(0, 1fr) auto;
   align-items: center;
   gap: 14px;
   min-height: 55px;
   padding-block: 9px;
   transition: color 0.2s;
 }
+.work-thumb {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+.work-info { display: grid; gap: 3px; }
 .work-name {
   font: 550 clamp(18px, 1.5vw, 24px)/1.2 var(--display);
   letter-spacing: -0.034em;
@@ -773,8 +780,7 @@ main:focus,
   font-weight: 450;
   color: var(--muted);
 }
-.contact-dialog input,
-.contact-dialog select,
+.contact-dialog input:not([type='hidden']),
 .contact-dialog textarea {
   display: block;
   width: 100%;

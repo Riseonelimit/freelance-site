@@ -1,3 +1,12 @@
+import physioScreen from './assets/work/physio-durvesh.webp'
+import physioThumb from './assets/work/physio-durvesh-small.webp'
+import chargingScreen from './assets/work/sparkcharge.webp'
+import chargingThumb from './assets/work/sparkcharge-small.webp'
+import journalScreen from './assets/work/life-chronicle.webp'
+import journalThumb from './assets/work/life-chronicle-small.webp'
+import chatScreen from './assets/work/chatopia.webp'
+import chatThumb from './assets/work/chatopia-small.webp'
+
 export const studio = {
   email: 'contact@anandrise.dev',
   portfolio: 'https://portfolio.anandrise.dev/',
@@ -192,45 +201,86 @@ export const projects = [
   {
     slug: 'physio-durvesh',
     name: 'Physio Durvesh',
-    type: 'Physiotherapy website',
-    description: 'Home visits and online consultations for Dr. Durvesh Gurap in Pune.',
-    href: 'https://physiodurvesh.com/',
+    type: 'Book a home visit',
+    description: 'A website for people in Pune who want to see a physiotherapist at home.',
+    service: 'web',
+    steps: [
+      'Check whether Dr. Durvesh visits your area and what a session costs.',
+      'Message him on WhatsApp to arrange a home visit or an online appointment.',
+    ],
+    credit: null,
+    preview: {
+      screen: physioScreen,
+      thumb: physioThumb,
+      alt: 'Dr. Durvesh’s homepage with a runner and buttons to book a home visit or open WhatsApp.',
+      caption: 'Clinic homepage',
+    },
     idea: {
-      print: 'referral',
-      question: 'Do people know I do home visits?',
-      answer: 'One page shows patients how to see a physio at home or online. A referral is as simple as sharing the link.',
+      question: 'How can patients book a home visit?',
+      answer: 'They can check the fee and message the physio on WhatsApp.',
     },
   },
   {
     slug: 'sparkcharge',
     name: 'SparkCharge',
-    type: 'Booking platform',
-    description: 'EV charging reservations and payments. Built with Mandar Joshi and Abhishek Rai.',
-    href: 'https://github.com/Riseonelimit/SparkCharge',
+    type: 'Book a car charger',
+    description: 'An app for booking an electric car charger before you drive there.',
+    service: 'apps',
+    steps: [
+      'Find a charging station and choose a time that fits your day.',
+      'Pay for the slot and find it again in your bookings.',
+    ],
+    credit: 'Built with Mandar Joshi and Abhishek Rai.',
+    preview: {
+      screen: chargingScreen,
+      thumb: chargingThumb,
+      alt: 'SparkCharge station booking screen with a date, charger type and available times.',
+      caption: 'Sample charging reservation',
+    },
     idea: {
-      print: 'ticket',
-      question: 'Will a charger be free when I get there?',
-      answer: 'Drivers can reserve a charging slot and pay before setting off.',
+      question: 'Can I book a charger before I leave?',
+      answer: 'Pick a station and reserve a time for your electric car.',
     },
   },
   {
     slug: 'life-chronicle',
     name: 'Life Chronicle',
-    type: 'Personal app',
-    description: 'A daily writing challenge with shared journals.',
-    href: 'https://github.com/Riseonelimit/LifeChronicle',
+    type: 'Keep a daily journal',
+    description: 'A journal that invites you to write a little about your day for 100 days.',
+    service: 'apps',
+    steps: [
+      'Give today’s entry a title, write a few lines and add a photo if you like.',
+      'Read other people’s entries and leave a comment.',
+    ],
+    credit: null,
+    preview: {
+      screen: journalScreen,
+      thumb: journalThumb,
+      alt: 'Life Chronicle’s journal editor showing a title, a short entry and an option to add a photo.',
+      caption: 'Sample journal entry',
+    },
     idea: {
-      print: 'journal',
-      question: 'I keep meaning to write that down.',
-      answer: 'A daily writing challenge gives friends a reason to keep a journal together.',
+      question: 'How can I remember the little things?',
+      answer: 'Write a few lines about today and add a photo to remember it by.',
     },
   },
   {
     slug: 'chatopia',
     name: 'Chatopia',
-    type: 'Messaging app',
-    description: 'Direct messages and live group conversations.',
-    href: 'https://github.com/Riseonelimit/Chatopia',
+    type: 'Chat with friends',
+    description: 'A chat app for talking to one friend or a whole group.',
+    service: 'apps',
+    steps: [
+      'Pick a friend to send a private message, or start a group chat.',
+      'See who’s online and read replies as they arrive.',
+    ],
+    credit: null,
+    preview: {
+      screen: chatScreen,
+      thumb: chatThumb,
+      alt: 'Chatopia showing a list of contacts beside a sample book club conversation.',
+      caption: 'Sample group conversation',
+    },
     idea: null,
   },
 ] as const

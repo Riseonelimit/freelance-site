@@ -5,6 +5,7 @@ import { XIcon } from '@phosphor-icons/react/dist/csr/X'
 import { services, studio, type ServiceId } from '../content'
 import { copyText } from './StudioUI'
 import { StudioDialog } from './StudioDialog'
+import { ServiceSelect } from './ServiceSelect'
 
 export function ContactDialog({
   initialService,
@@ -72,17 +73,7 @@ export function ContactDialog({
                 onChange={(e) => setName(e.target.value)}
               />
             </label>
-            <label>
-              What do you need?
-              <select name="focus" value={service} onChange={(e) => setService(e.target.value)}>
-                <option value="">Still working it out</option>
-                {services.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {item.title}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <ServiceSelect variant="enquiry" value={service} onChange={setService} />
             <label>
               {prompt}
               <textarea

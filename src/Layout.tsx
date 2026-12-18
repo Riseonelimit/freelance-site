@@ -1,5 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Outlet, ScrollRestoration, useLocation, useNavigationType } from 'react-router-dom'
+import {
+  Outlet,
+  ScrollRestoration,
+  useLocation,
+  useNavigationType,
+  type Location,
+} from 'react-router-dom'
 import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/csr/ArrowUpRight'
 import { CopySimpleIcon } from '@phosphor-icons/react/dist/csr/CopySimple'
 import { ListIcon } from '@phosphor-icons/react/dist/csr/List'
@@ -22,6 +28,13 @@ const sections = [
   ['About', 'about'],
 ] as const
 
+function scrollKey(location: Location) {
+  // A manually opened hash URL can share the default history key with the previous page.
+  return location.key === 'default'
+    ? location.pathname + location.search + location.hash
+    : location.key
+}
+
 function Masthead({ startProject }: { startProject: StartProject }) {
   const [menu, setMenu] = useState(false)
   const header = useRef<HTMLElement>(null)
@@ -31,7 +44,8 @@ function Masthead({ startProject }: { startProject: StartProject }) {
   useEffect(() => {
     setMenu(false)
     if (location.pathname !== '/') {
-      setView(location.pathname.startsWith('/services/') ? 'services' : '')
+      const section = location.pathname.split('/')[1]
+      setView(section === 'work' || section === 'services' ? section : '')
       return
     }
     const positions = new Map<Element, boolean>()
@@ -263,7 +277,7 @@ export default function Layout() {
           onDismiss={() => setInquiry(null)}
         />
       )}
-      <ScrollRestoration />
+      <ScrollRestoration getKey={scrollKey} />
     </>
   )
 }

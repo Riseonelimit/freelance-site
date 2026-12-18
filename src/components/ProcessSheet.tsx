@@ -1,7 +1,7 @@
 import { Fragment, useState, type CSSProperties } from 'react'
-import { CaretDownIcon } from '@phosphor-icons/react/dist/csr/CaretDown'
 import { processStages, services } from '../content'
 import { FoldIllustration } from './FoldIllustration'
+import { ServiceSelect } from './ServiceSelect'
 import { useStudio } from './StudioUI'
 import './ProcessSheet.css'
 
@@ -20,25 +20,14 @@ export function ProcessSheet() {
         <header className="process-header">
           <h2 id="process-title">How we’d work together</h2>
           <p>Open a fold to follow a project.</p>
-          <label className="process-picker">
-            Example for
-            <span>
-              <select
-                value={activeService.id}
-                onChange={(event) => {
-                  const selected = services.find((service) => service.id === event.target.value)
-                  if (selected) selectService(selected)
-                }}
-              >
-                {services.map((service) => (
-                  <option key={service.id} value={service.id}>
-                    {service.short}
-                  </option>
-                ))}
-              </select>
-              <CaretDownIcon aria-hidden="true" />
-            </span>
-          </label>
+          <ServiceSelect
+            variant="example"
+            value={activeService.id}
+            onChange={(id) => {
+              const selected = services.find((service) => service.id === id)
+              if (selected) selectService(selected)
+            }}
+          />
         </header>
         <div className="foldout">
           {processStages.map((stage, index) => {

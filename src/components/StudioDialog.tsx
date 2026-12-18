@@ -4,11 +4,13 @@ import type { ReactNode } from 'react'
 export function StudioDialog({
   className,
   titleId,
+  motion = 'drawer',
   onDismiss,
   children,
 }: {
   className: string
   titleId: string
+  motion?: 'drawer' | 'fade'
   onDismiss: () => void
   children: (dismiss: () => void) => ReactNode
 }) {
@@ -23,8 +25,14 @@ export function StudioDialog({
     }
     el.classList.add('is-closing')
     exit.current = el.animate(
-      [{ transform: getComputedStyle(el).transform }, { transform: 'translateX(103%)' }],
-      { duration: 240, easing: 'cubic-bezier(.52,.02,.82,.55)', fill: 'forwards' },
+      motion === 'fade'
+        ? [{ opacity: 1 }, { opacity: 0 }]
+        : [{ transform: getComputedStyle(el).transform }, { transform: 'translateX(103%)' }],
+      {
+        duration: motion === 'fade' ? 140 : 240,
+        easing: 'cubic-bezier(.52,.02,.82,.55)',
+        fill: 'forwards',
+      },
     )
     exit.current.onfinish = onDismiss
   }

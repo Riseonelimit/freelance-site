@@ -1,0 +1,126 @@
+.service-select {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+.service-select-example {
+  width: min(100%, 212px);
+  margin-top: 20px;
+}
+.service-select label,
+.contact-dialog .service-select label {
+  margin: 0;
+  font:
+    600 13px/1.4 Manrope,
+    Arial,
+    sans-serif;
+  color: var(--ink);
+}
+.contact-dialog .service-select {
+  margin-bottom: 21px;
+}
+.select-trigger,
+.select-menu {
+  border: 1px solid color-mix(in srgb, var(--ink) 42%, var(--paper));
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.select-trigger {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  min-height: 46px;
+  width: 100%;
+  padding-left: 13px;
+  text-align: left;
+  font: 610 16px/1.25 var(--display);
+}
+.select-trigger > span:first-child {
+  align-self: center;
+  padding-block: 8px;
+}
+.select-caret {
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  flex: 0 0 40px;
+  margin: 4px 0 4px 8px;
+  border-left: 1px solid var(--rule);
+  color: var(--blue);
+}
+.select-caret svg,
+.select-option svg,
+.select-scroll svg {
+  width: 16px;
+  height: 16px;
+}
+.select-caret svg {
+  transition: transform 0.18s var(--ease);
+}
+.select-trigger[data-state='open'],
+.select-trigger:focus-visible {
+  border-color: var(--blue);
+}
+.select-trigger[data-state='open'] .select-caret svg {
+  transform: rotate(180deg);
+}
+.select-menu {
+  z-index: 8;
+  width: var(--radix-select-trigger-width);
+  max-height: var(--radix-select-content-available-height);
+  overflow: hidden;
+  box-shadow: 0 7px 16px rgb(27 38 65 / 14%);
+  transform-origin: var(--radix-select-content-transform-origin);
+}
+.select-options {
+  padding: 4px;
+}
+.select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  min-height: 42px;
+  padding: 7px 10px;
+  border-radius: 2px;
+  font: 540 15px/1.3 var(--display);
+  cursor: pointer;
+  user-select: none;
+}
+.select-option[data-state='checked'] {
+  color: var(--blue);
+  font-weight: 670;
+}
+.select-option[data-highlighted] {
+  background: var(--blue);
+  color: var(--paper);
+  outline: none;
+}
+.select-scroll {
+  display: grid;
+  place-items: center;
+  height: 22px;
+  color: var(--blue);
+}
+@media (hover: hover) {
+  .select-trigger:hover {
+    border-color: var(--blue);
+  }
+}
+@media (pointer: coarse) {
+  .select-option {
+    min-height: 46px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .select-menu {
+    animation: open-select 0.16s var(--ease);
+  }
+  @keyframes open-select {
+    from {
+      opacity: 0;
+      transform: scaleY(0.96);
+    }
+  }
+}

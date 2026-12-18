@@ -128,30 +128,40 @@
   line-height: 1.4;
 }
 .idea-example {
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  background: var(--light-stock);
   border: 1px solid var(--rule);
+  background: var(--light-stock);
 }
-.idea-referral-tile {
+.idea-example[data-project='physio-durvesh'] {
   grid-area: visits;
-  background: color-mix(in srgb, var(--blue) 8%, var(--paper));
-  border-color: color-mix(in srgb, var(--blue) 25%, var(--paper));
+  background: color-mix(in srgb, var(--blue) 7%, var(--paper));
 }
-.idea-ticket-tile {
+.idea-example[data-project='sparkcharge'] {
   grid-area: charging;
 }
-.idea-journal-tile {
+.idea-example[data-project='life-chronicle'] {
   grid-area: journal;
-  background: color-mix(in srgb, var(--paper) 94%, var(--ink));
+}
+.idea-card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: inherit;
+}
+.idea-screen {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: var(--paper);
+  border-radius: 6px 6px 0 0;
+  border-bottom: 1px solid var(--rule);
 }
 .idea-example-copy {
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: flex-start;
-  padding: 0 var(--tile-pad) clamp(14px, 1.55vw, 24px);
-  flex: 1;
+  padding: clamp(17px, 1.5vw, 25px) var(--tile-pad) clamp(12px, 1.25vw, 20px);
 }
 .idea-example h3 {
   max-width: 20ch;
@@ -159,198 +169,32 @@
   letter-spacing: -0.042em;
   text-wrap: balance;
 }
-.idea-referral-tile h3 {
+.idea-example[data-project='physio-durvesh'] h3 {
   max-width: 14ch;
-  font-size: clamp(32px, 3.25vw, 55px);
-  line-height: 0.99;
+  font-size: clamp(30px, 3vw, 50px);
 }
 .idea-example p {
-  max-width: 43ch;
-  margin: 9px 0 11px;
-  color: var(--muted);
+  max-width: 42ch;
+  margin: 8px 0 10px;
   font-size: 14px;
   line-height: 1.5;
+  color: var(--muted);
 }
 .idea-source {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  min-height: 40px;
+  gap: 6px;
+  min-height: 38px;
   margin-top: auto;
-  color: var(--blue);
   font: 620 14px / 1.3 var(--display);
+  color: var(--blue);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 .idea-source svg {
-  width: 15px;
-  height: 15px;
-}
-.idea-art {
-  display: grid;
-  place-items: center;
-  min-height: clamp(105px, 8vw, 140px);
-  padding: 14px;
-  color: var(--blue);
-  overflow: hidden;
-}
-.idea-referral-tile .idea-art {
-  min-height: clamp(186px, 16vw, 268px);
-  flex: 1 0 auto;
-}
-.idea-referral,
-.idea-ticket,
-.idea-journal {
-  position: relative;
-  transition: transform 330ms var(--ease);
-}
-.idea-referral {
-  width: min(88%, 290px);
-  aspect-ratio: 1.55;
-}
-.idea-map,
-.visit-card {
-  position: absolute;
-  box-shadow: 2px 5px 0 color-mix(in srgb, var(--blue) 12%, transparent);
-}
-.idea-map {
-  inset: 4% 0 9% 13%;
-  transform: rotate(7deg);
-  border: 1px solid var(--blue);
-  background-color: var(--light-stock);
-  background-image:
-    linear-gradient(112deg, transparent 44%, var(--paper) 44% 48%, transparent 48%),
-    repeating-linear-gradient(61deg, transparent 0 22px, var(--paper) 22px 26px),
-    repeating-linear-gradient(-33deg, transparent 0 17px, var(--paper) 17px 21px);
-}
-.idea-map i {
-  position: absolute;
-  left: 31%;
-  bottom: 27%;
-  width: 47%;
-  height: 32%;
-  border: 3px solid var(--blue);
-  border-right: 0;
-  border-bottom: 0;
-  border-radius: 8px 0 0;
-}
-.idea-map svg {
-  position: absolute;
-  left: 72%;
-  bottom: 58%;
-  width: 16%;
-  height: auto;
-}
-.visit-card {
-  display: grid;
-  justify-items: start;
-  align-content: end;
-  inset: 42% 26% 1% 1%;
-  padding: 7% 6% 5%;
-  transform: rotate(-8deg);
-  border: 1px solid currentColor;
-  background: var(--blue);
-  color: var(--paper);
-  font: 580 clamp(18px, 1.8vw, 31px) / 1.02 var(--display);
-  letter-spacing: -0.04em;
-}
-.visit-card small {
-  margin-top: 4px;
-  font: 500 clamp(9px, 0.8vw, 13px) / 1.2 var(--display);
-  letter-spacing: 0;
-}
-.visit-cross {
-  position: absolute;
-  right: 8%;
-  top: 11%;
-  width: 14%;
-  aspect-ratio: 1;
-  background: currentColor;
-  clip-path: polygon(
-    36% 0,
-    64% 0,
-    64% 36%,
-    100% 36%,
-    100% 64%,
-    64% 64%,
-    64% 100%,
-    36% 100%,
-    36% 64%,
-    0 64%,
-    0 36%,
-    36% 36%
-  );
-}
-.idea-ticket {
-  display: flex;
-  width: 154px;
-  height: 57px;
-  transform: rotate(-6deg);
-  background: var(--paper);
-  border: 1px solid currentColor;
-  box-shadow: 2px 3px 0 color-mix(in srgb, var(--ink) 15%, transparent);
-}
-.ticket-stub {
-  display: grid;
-  place-items: center;
-  width: 33%;
-  border-right: 2px dashed var(--blue);
-}
-.ticket-stub svg {
-  width: 26px;
-  height: 26px;
-}
-.ticket-face {
-  display: grid;
-  align-content: center;
-  flex: 1;
-  gap: 6px;
-  padding-inline: 9px;
-  font: 620 13px / 1.2 var(--display);
-}
-.ticket-face i {
-  height: 8px;
-  background: repeating-linear-gradient(
-    90deg,
-    currentColor 0 1px,
-    transparent 1px 3px,
-    currentColor 3px 6px,
-    transparent 6px 8px
-  );
-}
-.idea-journal {
-  display: flex;
-  width: 115px;
-  height: 65px;
-  transform: rotate(6deg) skewX(-7deg);
-  border: solid var(--blue);
-  border-width: 1px 2px 4px;
-  border-radius: 3px 5px 5px 3px;
-  background: var(--paper);
-  box-shadow: 2px 3px 0 color-mix(in srgb, var(--ink) 14%, transparent);
-}
-.journal-page {
-  width: 50%;
-  padding: 0 6%;
-  background: repeating-linear-gradient(
-    transparent 0 5px,
-    color-mix(in srgb, var(--blue) 52%, transparent) 5px 6px
-  );
-  background-clip: content-box;
-  margin-block: 10px;
-}
-.journal-recto {
-  position: relative;
-  border-left: 1px solid var(--blue);
-}
-.journal-recto i {
-  position: absolute;
-  top: -11px;
-  right: 8px;
-  width: 9px;
-  height: 23px;
-  background: var(--blue);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 77%, 0 100%);
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s var(--ease);
 }
 @media (hover: hover) {
   .idea-action:hover {
@@ -358,16 +202,8 @@
     color: var(--blue);
     border-color: var(--paper);
   }
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .idea-referral-tile:hover .idea-referral {
-    transform: translateY(-3px) rotate(-2deg);
-  }
-  .idea-ticket-tile:hover .idea-ticket {
-    transform: translateY(-3px) rotate(-2deg);
-  }
-  .idea-journal-tile:hover .idea-journal {
-    transform: translateY(-3px) rotate(2deg) skewX(-7deg);
+  .idea-card-link:hover .idea-source svg {
+    transform: translateX(3px);
   }
 }
 @media (max-width: 960px) {
@@ -375,19 +211,20 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas: 'own own' 'visits visits' 'charging journal';
   }
-  .idea-referral-tile {
+  .idea-example[data-project='physio-durvesh'] .idea-card-link {
     display: grid;
-    grid-template-columns: 0.8fr 1.2fr;
-    align-items: center;
+    grid-template-columns: 0.9fr 1.1fr;
   }
-  .idea-referral-tile .idea-example-copy {
-    padding: var(--tile-pad) var(--tile-pad) var(--tile-pad) 0;
+  .idea-example[data-project='physio-durvesh'] .idea-screen {
+    height: 100%;
+    aspect-ratio: auto;
+    min-height: 170px;
+    border-radius: 6px 0 0 6px;
+    border-bottom: 0;
+    border-right: 1px solid var(--rule);
   }
-  .idea-referral-tile h3 {
+  .idea-example[data-project='physio-durvesh'] h3 {
     max-width: 18ch;
-  }
-  .idea-referral {
-    max-width: 225px;
   }
   .idea-source {
     min-height: 44px;
@@ -420,86 +257,33 @@
     max-width: 36ch;
     margin-top: 6px;
   }
-  .idea-referral-tile {
-    grid-template-columns: minmax(78px, 0.36fr) minmax(0, 1fr);
-  }
-  .idea-referral-tile .idea-example-copy {
-    padding: 17px 16px 10px 0;
-  }
   .idea-example-copy {
-    padding: 0 13px 8px;
+    padding: 14px 13px 7px;
   }
   .idea-example h3 {
     font-size: clamp(20px, 4.7vw, 27px);
   }
-  .idea-referral-tile h3 {
-    font-size: clamp(22px, 5vw, 29px);
-  }
   .idea-example p {
-    margin-bottom: 1px;
+    margin-bottom: 3px;
   }
-  .idea-art {
-    padding: 8px;
-    min-height: 82px;
+  .idea-example[data-project='physio-durvesh'] .idea-card-link {
+    display: flex;
   }
-  .idea-referral-tile .idea-art {
-    min-height: 100%;
+  .idea-example[data-project='physio-durvesh'] .idea-screen {
+    height: auto;
+    aspect-ratio: 680 / 420;
+    min-height: 0;
+    border-radius: 6px 6px 0 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
   }
-  .idea-referral {
-    width: 100%;
-    max-width: 140px;
-  }
-  .visit-card span:not(.visit-cross),
-  .visit-card small {
-    display: none;
-  }
-  .visit-cross {
-    width: 29%;
-  }
-  .idea-ticket {
-    width: 90%;
-    max-width: 118px;
-    height: 43px;
-  }
-  .ticket-face {
-    padding: 5px;
-    font-size: 10px;
-    gap: 4px;
-  }
-  .ticket-stub svg {
-    width: 17px;
-    height: 17px;
-  }
-  .idea-journal {
-    width: 74%;
-    max-width: 88px;
-    height: 44px;
-  }
-  .journal-page {
-    margin-block: 6px;
-  }
-  .journal-recto i {
-    top: -7px;
-    right: 4px;
-    width: 6px;
-    height: 16px;
+  .idea-example[data-project='physio-durvesh'] h3 {
+    font-size: clamp(24px, 5vw, 29px);
   }
 }
 @media (max-width: 359px) {
   .ideas-grid {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: 'own' 'visits' 'charging' 'journal';
-  }
-  .idea-example {
-    display: grid;
-    grid-template-columns: minmax(70px, 0.36fr) minmax(0, 1fr);
-    align-items: center;
-  }
-  .idea-example .idea-example-copy {
-    padding: 17px 14px 9px 0;
-  }
-  .ticket-face {
-    font-size: 0;
-    gap: 0;
   }
 }
