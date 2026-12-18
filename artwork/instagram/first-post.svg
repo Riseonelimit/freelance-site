@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-labelledby="poster-title poster-desc">
   <title id="poster-title">Anand — Bring me the messy bit.</title>
-  <desc id="poster-desc">An ivory folded-paper A beside a ruled note that asks “Can people book online?” on a cobalt background. Anand is an independent designer and developer for websites, logos, content and custom tools. Contact him at contact@anandrise.dev.</desc>
+  <desc id="poster-desc">An ivory folded-paper A beside a ruled note that asks “How can I take it online?” on a cobalt background. Anand is an independent designer and developer for websites, logos, content and custom tools. Contact him at contact@anandrise.dev.</desc>
   <metadata>Embedded typeface licences. Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo) Archivo-Italic[wdth,wght].ttf: Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -280,9 +280,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </g>
     <g transform="rotate(-2 170 108)">
       <text class="display" x="52" y="92" font-size="40" font-weight="545" letter-spacing="-1.45" fill="#1c294e">
-        <tspan x="52">Can people</tspan><tspan x="52" dy="45">book online?</tspan>
+        <tspan x="52">How can I</tspan><tspan x="52" dy="45">take it online?</tspan>
       </text>
-      <path d="M141 151q53-6 111-7m-92 10q37-4 67-6" fill="none" stroke="#354dbe" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M153 151q53-6 111-7m-92 10q37-4 67-6" fill="none" stroke="#354dbe" stroke-width="2.3" stroke-linecap="round"/>
     </g>
   </g>
 
