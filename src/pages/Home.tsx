@@ -10,24 +10,6 @@ import { useStudio } from '../components/StudioUI'
 import { logoGalleryPath } from '../branding/studies'
 import { projects, services, studio } from '../content'
 
-function ServiceWord({ label }: { label: string }) {
-  return (
-    <span className="word-roll" aria-hidden="true">
-      {Array.from(label).map((letter, index) => (
-        <span
-          className={'letter-window' + (letter === ' ' ? ' word-space' : '')}
-          key={index}
-          style={{ '--letter': index } as CSSProperties}
-        >
-          <span className="letter-strip" data-glyph={letter}>
-            <span>{letter === ' ' ? '\u00a0' : letter}</span>
-          </span>
-        </span>
-      ))}
-    </span>
-  )
-}
-
 function ServiceDesk() {
   const { activeService: active, selectService, startProject } = useStudio()
   return (
@@ -52,8 +34,17 @@ function ServiceDesk() {
                 <span
                   className="service-word"
                   style={{ viewTransitionName: 'title-' + service.id }}
+                  aria-hidden="true"
                 >
-                  <ServiceWord label={service.short} />
+                  {Array.from(service.short, (letter, index) => (
+                    <span
+                      key={index}
+                      className={'service-letter' + (letter === ' ' ? ' word-space' : '')}
+                      style={{ '--letter': index } as CSSProperties}
+                    >
+                      {letter}
+                    </span>
+                  ))}
                 </span>
                 <ArrowUpRightIcon className="service-arrow" weight="regular" aria-hidden="true" />
               </Link>

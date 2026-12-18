@@ -325,34 +325,11 @@ main:focus,
   outline-offset: 3px;
 }
 .service-word {
-  display: inline-block;
-  white-space: nowrap;
-}
-.word-roll {
-  display: flex;
+  display: inline-flex;
   align-items: baseline;
-}
-.letter-window {
-  display: inline-block;
-  overflow: hidden;
-  height: 1.075em;
-  line-height: 1.075;
-}
-.letter-strip {
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.46s var(--ease);
-  transition-delay: calc(var(--letter) * 8ms);
-}
-.letter-strip > span,
-.letter-strip::after {
-  height: 1.075em;
-  display: block;
+  padding-inline-end: 0.05em;
   line-height: 1.075;
   white-space: pre;
-}
-.letter-strip::after {
-  content: attr(data-glyph);
 }
 .word-space {
   width: 0.215em;
@@ -873,11 +850,11 @@ main:focus,
 }
 @keyframes title-set {
   from {
-    clip-path: inset(0 0 88% 0);
-    transform: translateY(0.38em) skewY(3deg);
+    opacity: 0;
+    transform: translateY(0.16em) skewY(1deg);
   }
   to {
-    clip-path: inset(0);
+    opacity: 1;
     transform: none;
   }
 }
@@ -978,13 +955,17 @@ main:focus,
     animation: copy-set 0.45s var(--ease) both;
   }
 }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .service-letter {
+    transition: transform 0.32s var(--ease) calc(var(--letter) * 12ms);
+  }
+  .service-link:is(:hover, :focus-visible) .service-letter {
+    transform: translateY(-0.055em);
+  }
+}
 @media (hover: hover) {
   .main-nav a:hover::after {
     transform: scaleX(1);
-  }
-  .service-link:hover .letter-strip,
-  .service-link:focus-visible .letter-strip {
-    transform: translateY(-1.075em);
   }
   .ink-button:hover,
   .contact-trigger:hover {
