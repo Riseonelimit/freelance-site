@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="532" height="124" viewBox="0 0 532 124" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Anand — folded A and lowercase wordmark</title>
+  <defs>
+    <path id="rising-stroke" d="M0 123 59 0H96L37 123Z"/>
+    <path id="return-fold" d="m102 10 55 113h-38l-10-20-60 20 14-29 33-12-14-29Z"/>
+    <path id="letter-a" fill-rule="evenodd" d="M51 18l4-7h15v67H52l-1.5-7C45 77 38 80 28.5 80 11.5 80 1 66.5 1 45 1 24 12.5 10 30 10c8.5 0 15.5 2.5 21 8Zm.2 27c0-11.6-5.7-18.7-15.5-18.7-9.5 0-15.4 7.2-15.4 18.7 0 11.8 5.8 19 15.4 19 9.8 0 15.5-7.3 15.5-19Z"/>
+    <path id="letter-n" d="M1 78V12h16.5l2.6 8.3C25.5 13.5 33.2 10 42.7 10 59 10 68 20.7 68 38v40H49V41c0-9.7-3.8-14.7-11.5-14.7-10.1 0-16.4 7.1-16.4 19.8V78Z"/>
+    <path id="letter-d" fill-rule="evenodd" d="M51 18.3v-31.6L70-20v98H52l-1.5-7C45 77 37.7 80 28.5 80 11.5 80 1 66.5 1 45 1 24 12.5 10 30 10c8.6 0 15.4 2.6 21 8.3Zm.2 26.7c0-11.6-5.7-18.7-15.5-18.7-9.5 0-15.4 7.2-15.4 18.7 0 11.8 5.8 19 15.4 19 9.8 0 15.5-7.3 15.5-19Z"/>
+  </defs>
+  <g id="anand-lockup">
+    <g id="monogram" fill="#253bdc" transform="translate(10 12) scale(.8)">
+      <use xlink:href="#rising-stroke"/>
+      <use xlink:href="#return-fold"/>
+    </g>
+    <g id="wordmark" fill="#20231e" transform="translate(158 30)">
+      <use xlink:href="#letter-a"/>
+      <use xlink:href="#letter-n" x="75"/>
+      <use xlink:href="#letter-a" x="147"/>
+      <use xlink:href="#letter-n" x="222"/>
+      <use xlink:href="#letter-d" x="294"/>
+    </g>
+  </g>
+</svg>
