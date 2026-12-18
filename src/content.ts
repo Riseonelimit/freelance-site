@@ -195,6 +195,11 @@ export const projects = [
     type: 'Physiotherapy website',
     description: 'Home visits and online consultations for Dr. Durvesh Gurap in Pune.',
     href: 'https://physiodurvesh.com/',
+    idea: {
+      print: 'referral',
+      question: 'Do people know I do home visits?',
+      answer: 'One page shows patients how to see a physio at home or online. A referral is as simple as sharing the link.',
+    },
   },
   {
     slug: 'sparkcharge',
@@ -202,6 +207,11 @@ export const projects = [
     type: 'Booking platform',
     description: 'EV charging reservations and payments. Built with Mandar Joshi and Abhishek Rai.',
     href: 'https://github.com/Riseonelimit/SparkCharge',
+    idea: {
+      print: 'ticket',
+      question: 'Will a charger be free when I get there?',
+      answer: 'Drivers can reserve a charging slot and pay before setting off.',
+    },
   },
   {
     slug: 'life-chronicle',
@@ -209,6 +219,11 @@ export const projects = [
     type: 'Personal app',
     description: 'A daily writing challenge with shared journals.',
     href: 'https://github.com/Riseonelimit/LifeChronicle',
+    idea: {
+      print: 'journal',
+      question: 'I keep meaning to write that down.',
+      answer: 'A daily writing challenge gives friends a reason to keep a journal together.',
+    },
   },
   {
     slug: 'chatopia',
@@ -216,5 +231,6 @@ export const projects = [
     type: 'Messaging app',
     description: 'Direct messages and live group conversations.',
     href: 'https://github.com/Riseonelimit/Chatopia',
+    idea: null,
   },
-]
+] as const

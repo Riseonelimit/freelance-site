@@ -17,7 +17,7 @@ import { services, studio, type ServiceId } from './content'
 const sections = [
   ['Services', 'services'],
   ['Process', 'process'],
-  ['Try a fix', 'closing-desk'],
+  ['Ideas', 'ideas'],
   ['Work', 'work'],
   ['About', 'about'],
 ] as const

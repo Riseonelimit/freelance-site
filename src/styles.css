@@ -1222,6 +1222,23 @@ main:focus,
     font-size: 11px;
   }
 }
+@media (max-width: 319px) {
+  :root {
+    --gutter: 12px;
+  }
+  .masthead-inner {
+    gap: 7px;
+  }
+  .wordmark {
+    font-size: 26px;
+  }
+  .contact-trigger {
+    padding-inline: 8px;
+  }
+  .service-link {
+    font-size: clamp(39px, 14.5vw, 46px);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

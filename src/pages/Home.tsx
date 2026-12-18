@@ -3,7 +3,7 @@ import { Link, Navigate, useLocation } from 'react-router-dom'
 import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/csr/ArrowUpRight'
 import { PaperSpecimen } from '../components/PaperSpecimen'
 import { ProcessSheet } from '../components/ProcessSheet'
-import { ClosingDesk } from '../components/ClosingDesk'
+import { Ideas } from '../components/Ideas'
 import { useStudio } from '../components/StudioUI'
 import { projects, services, studio } from '../content'
 
@@ -137,11 +137,14 @@ export default function Home() {
     const oldService = services.find((service) => service.id === location.hash.slice(9))
     return <Navigate replace to={oldService ? '/services/' + oldService.id : '/#services'} />
   }
+  if (location.hash === '#closing-desk' || location.hash === '#workshop-preview') {
+    return <Navigate replace to="/#ideas" />
+  }
   return (
     <div id="home" className="home-page">
       <ServiceDesk />
       <ProcessSheet />
-      <ClosingDesk />
+      <Ideas />
       <Practice />
     </div>
   )
