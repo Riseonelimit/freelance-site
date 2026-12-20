@@ -41,7 +41,7 @@ function hasSavedOptOut() {
   }
 }
 
-export function trackPage(pathname: string) {
+export function trackPage(pathname = '/') {
   if (!import.meta.env.PROD || window[disableFlag] || (!started && hasSavedOptOut())) return
   const path = pathname.replace(/\/+$/, '') || '/'
   const siteRoot = new URL('./', location.href)
@@ -102,13 +102,14 @@ type Interaction =
   | 'email_draft_requested'
   | 'brief_copied'
   | 'email_link_click'
+  | 'contact_save'
 
 export function trackInteraction(event: Interaction, fields: {
   service_id?: ServiceId
   project_id?: typeof projects[number]['slug']
   section_id?: 'services' | 'process' | 'ideas' | 'pricing' | 'work' | 'about'
   enquiry_type?: 'quote' | 'project'
-  placement?: 'footer' | 'enquiry_form'
+  placement?: 'footer' | 'enquiry_form' | 'digital_card'
 }) {
   if (started && !window[disableFlag]) gtag('event', event, { ...fields, send_to: measurementId })
 }
