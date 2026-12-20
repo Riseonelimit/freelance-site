@@ -145,5 +145,18 @@ function ProjectDetail({ project }: { project: Project }) {
 export default function ProjectPage() {
   const { slug } = useParams()
   const project = projects.find((item) => item.slug === slug)
+  const website = project?.website
+  useEffect(() => {
+    if (website) window.location.replace(website)
+  }, [website])
+  if (website) {
+    return (
+      <section className="shell missing-page">
+        <a className="line-link" href={website}>
+          Visit the {project.name} website <ArrowUpRightIcon aria-hidden="true" />
+        </a>
+      </section>
+    )
+  }
   return project ? <ProjectDetail key={project.slug} project={project} /> : <NotFound />
 }

@@ -118,7 +118,11 @@ function Practice() {
           <ul className="work-index">
             {projects.map((project) => (
               <li key={project.slug} id={'work-' + project.slug}>
-                <Link to={'/work/' + project.slug} viewTransition>
+                <Link
+                  to={project.website ?? '/work/' + project.slug}
+                  aria-label={project.website ? 'Visit the ' + project.name + ' website' : undefined}
+                  viewTransition
+                >
                   <img
                     className="work-thumb"
                     src={project.preview.thumb}
@@ -131,7 +135,11 @@ function Practice() {
                     <span className="work-name">{project.name}</span>
                     <span className="work-kind">{project.type}</span>
                   </span>
-                  <ArrowRightIcon aria-hidden="true" />
+                  {project.website ? (
+                    <ArrowUpRightIcon aria-hidden="true" />
+                  ) : (
+                    <ArrowRightIcon aria-hidden="true" />
+                  )}
                 </Link>
               </li>
             ))}

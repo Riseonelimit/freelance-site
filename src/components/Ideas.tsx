@@ -176,15 +176,15 @@ export function Ideas() {
         <div className="ideas-grid">
           <YourIdea />
           {projects.map(
-            ({ slug, name, preview, idea }) =>
+            ({ slug, name, website, preview, idea }) =>
               idea && (
                 <article key={slug} className="idea-example" data-project={slug}>
                   <Link
                     className="idea-card-link"
-                    to={'/work/' + slug}
+                    to={website ?? '/work/' + slug}
                     state={{ from: 'ideas' }}
                     viewTransition
-                    aria-label={'View ' + name}
+                    aria-label={website ? 'Visit ' + name + ' website' : 'View ' + name}
                   >
                     <img
                       className="idea-screen"
@@ -198,7 +198,12 @@ export function Ideas() {
                       <h3>{idea.question}</h3>
                       <p>{idea.answer}</p>
                       <span className="idea-source">
-                        View {name} <ArrowRightIcon aria-hidden="true" />
+                        {website ? 'Visit' : 'View'} {name}{' '}
+                        {website ? (
+                          <ArrowUpRightIcon aria-hidden="true" />
+                        ) : (
+                          <ArrowRightIcon aria-hidden="true" />
+                        )}
                       </span>
                     </div>
                   </Link>

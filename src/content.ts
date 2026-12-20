@@ -200,6 +200,7 @@ export const projects = [
   {
     slug: 'physio-durvesh',
     name: 'Physio Durvesh',
+    website: 'https://physiodurvesh.com/',
     type: 'Book a home visit',
     description: 'A website for people in Pune who want to see a physiotherapist at home.',
     service: 'web',
@@ -222,6 +223,7 @@ export const projects = [
   {
     slug: 'sparkcharge',
     name: 'SparkCharge',
+    website: null,
     type: 'Book a car charger',
     description: 'An app for booking an electric car charger before you drive there.',
     service: 'apps',
@@ -244,6 +246,7 @@ export const projects = [
   {
     slug: 'life-chronicle',
     name: 'Life Chronicle',
+    website: null,
     type: 'Keep a daily journal',
     description: 'A journal that invites you to write a little about your day for 100 days.',
     service: 'apps',
@@ -266,6 +269,7 @@ export const projects = [
   {
     slug: 'chatopia',
     name: 'Chatopia',
+    website: null,
     type: 'Chat with friends',
     description: 'A chat app for talking to one friend or a whole group.',
     service: 'apps',
