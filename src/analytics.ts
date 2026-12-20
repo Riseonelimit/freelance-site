@@ -103,6 +103,9 @@ type Interaction =
   | 'brief_copied'
   | 'email_link_click'
   | 'contact_save'
+  | 'card_open'
+  | 'card_contact_view'
+  | 'card_link_click'
 
 export function trackInteraction(event: Interaction, fields: {
   service_id?: ServiceId
@@ -110,6 +113,7 @@ export function trackInteraction(event: Interaction, fields: {
   section_id?: 'services' | 'process' | 'ideas' | 'pricing' | 'work' | 'about'
   enquiry_type?: 'quote' | 'project'
   placement?: 'footer' | 'enquiry_form' | 'digital_card'
+  link_type?: 'service' | 'portfolio' | 'linkedin'
 }) {
   if (started && !window[disableFlag]) gtag('event', event, { ...fields, send_to: measurementId })
 }

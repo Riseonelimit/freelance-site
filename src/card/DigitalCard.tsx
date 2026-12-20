@@ -9,6 +9,7 @@ import { trackInteraction } from '../analytics'
 import { services, studio, type Service } from '../content'
 import { editions } from './editions'
 import { Folio } from './Folio'
+import { observeCardViews } from './trackCardViews'
 
 const tabs = ['About', ...services.map(service => editions[service.id].tab), 'Contact']
 const last = tabs.length - 1
@@ -47,7 +48,8 @@ function Chapter({ index, active, service }: { index: number; active: number; se
   const title = edition?.title ?? (index === 0 ? ['Anand', 'Sarolkar'] : ['Get in', 'touch'])
   const Heading = index === 0 ? 'h1' : 'h2'
   return (
-    <section className="dc-chapter" id={'dc-chapter-' + index} data-current={index === active} aria-labelledby={'dc-heading-' + index}>
+    <section className="dc-chapter" id={'dc-chapter-' + index} data-current={index === active}
+      data-card-section={service?.id ?? (index === last ? 'contact' : 'about')} aria-labelledby={'dc-heading-' + index}>
       <p className="dc-kicker">{index === 0 ? 'Digital business card' : edition ? 'What I do' : 'Contact'}</p>
       <Heading className="dc-title" id={'dc-heading-' + index}><span>{title[0]}</span>{' '}<em>{title[1]}</em></Heading>
       <p className="dc-description">{service ? service.intro : index === 0
@@ -55,9 +57,19 @@ function Chapter({ index, active, service }: { index: number; active: number; se
         : 'Tell me what you’re working on, or save my details for the day you need them.'}</p>
       {service && edition ? <>
         <ul className="dc-accessible-outputs" aria-label="What’s included">{service.outputs.map(item => <li key={item}>{item}</li>)}</ul>
-        <a className="dc-text-link" href={'../#/services/' + service.id}>{edition.link}<ArrowUpRight aria-hidden="true" /></a>
+        <a className="dc-text-link" href={'../#/services/' + service.id}
+          onClick={() => trackInteraction('card_link_click', { placement: 'digital_card', link_type: 'service', service_id: service.id })}>
+          {edition.link}<ArrowUpRight aria-hidden="true" />
+        </a>
       </> : <EmailLink />}
-      {index === last && <div className="dc-profiles"><a href={studio.portfolio}>Portfolio <ArrowUpRight /></a><a href={studio.linkedin}>LinkedIn <ArrowUpRight /></a></div>}
+      {index === last && <div className="dc-profiles">
+        <a href={studio.portfolio} onClick={() => trackInteraction('card_link_click', { placement: 'digital_card', link_type: 'portfolio' })}>
+          Portfolio <ArrowUpRight />
+        </a>
+        <a href={studio.linkedin} onClick={() => trackInteraction('card_link_click', { placement: 'digital_card', link_type: 'linkedin' })}>
+          LinkedIn <ArrowUpRight />
+        </a>
+      </div>}
     </section>
   )
 }
@@ -106,14 +118,7 @@ export function DigitalCard() {
     }
   }, [])
 
-  useEffect(() => {
-    const service = services[active - 1]
-    if (!service) return
-    const timer = window.setTimeout(() => {
-      trackInteraction('service_details_view', { service_id: service.id, placement: 'digital_card' })
-    }, 850)
-    return () => window.clearTimeout(timer)
-  }, [active])
+  useEffect(() => observeCardViews(track.current!), [])
 
   function goTo(index: number) {
     const { top, travel } = extent.current
