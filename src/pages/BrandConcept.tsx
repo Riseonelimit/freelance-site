@@ -12,7 +12,7 @@ function Concept({ study, next }: { study: BrandStudy; next: BrandStudy }) {
   const [oneInk, setOneInk] = useState(false)
   const { startProject } = useStudio()
   useEffect(() => {
-    document.title = study.name + ' | Branding concept | Anand Sarolkar'
+    document.title = study.name + ' | Branding concept | Anand'
   }, [study.name])
 
   return (

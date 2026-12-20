@@ -17,7 +17,7 @@ export default function ServicePage() {
   useEffect(() => {
     if (service) {
       selectService(service)
-      document.title = service.title + ' | Anand Sarolkar'
+      document.title = service.title + ' | Anand'
     }
   }, [service, selectService])
   if (!service) return <NotFound />

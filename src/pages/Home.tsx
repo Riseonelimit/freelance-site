@@ -95,7 +95,7 @@ function Practice() {
             Working with me
           </h2>
           <p className="personal-line">
-            I’m Anand Sarolkar, a designer and full-stack engineer in India.
+            I’m Anand, a designer and full-stack engineer in India.
           </p>
           <p className="note-detail">
             You work directly with me. Bring a sketch, a half-built site or the tools your team
@@ -153,7 +153,7 @@ function Practice() {
 export default function Home() {
   const location = useLocation()
   useEffect(() => {
-    document.title = 'Anand Sarolkar | Independent design & development'
+    document.title = 'Anand | Independent design & development'
   }, [])
   if (location.hash.startsWith('#service-')) {
     const oldService = services.find((service) => service.id === location.hash.slice(9))

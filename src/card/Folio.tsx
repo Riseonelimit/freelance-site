@@ -9,7 +9,7 @@ const monogram = 'M0 123 59 0H96L37 123Z M102 10l55 113h-38l-10-20-60 20 14-29 3
 function Cover() {
   return (
     <div className="dc-cover">
-      <div className="dc-cover-name">Anand Sarolkar</div>
+      <div className="dc-cover-name">Anand</div>
       <svg className="dc-cover-print" viewBox="-13 -16 194 177" aria-hidden="true">
         {Array.from({ length: 11 }, (_, i) => (
           <path key={i} d={monogram} fill="none" stroke="currentColor" strokeWidth=".7"
@@ -51,7 +51,7 @@ function ContactNotes() {
     <div className="dc-notes dc-contact-notes">
       <span className="dc-note-heading">Correspondence</span>
       <strong className="dc-note-line">Drop me a line.</strong>
-      <div className="dc-contact-print"><span>Anand Sarolkar</span><span>{studio.email}</span></div>
+      <div className="dc-contact-print"><span>Anand</span><span>{studio.email}</span></div>
     </div>
   )
 }
@@ -64,7 +64,7 @@ export function Folio({ onTurn, label }: { onTurn: () => void; label: string }) 
         <div className="dc-book">
           <div className="dc-endboard">
             <div className="dc-end-art"><svg viewBox="0 0 158 124"><path d={monogram} fill="currentColor" /></svg></div>
-            <span className="dc-end-word">Anand Sarolkar</span>
+            <span className="dc-end-word">Anand</span>
           </div>
           {[null, ...services].map((service, index) => (
             <div className="dc-leaf" key={service?.id ?? 'cover'}>

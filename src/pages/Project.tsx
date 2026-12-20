@@ -12,7 +12,7 @@ import './Project.css'
 
 export function NotFound() {
   useEffect(() => {
-    document.title = 'Page not found | Anand Sarolkar'
+    document.title = 'Page not found | Anand'
   }, [])
   return (
     <section className="shell missing-page">
@@ -37,7 +37,7 @@ function ProjectDetail({ project }: { project: Project }) {
   const pan = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    document.title = name + ' | Anand Sarolkar'
+    document.title = name + ' | Anand'
   }, [name])
 
   function enlarge(event: MouseEvent<HTMLButtonElement>) {

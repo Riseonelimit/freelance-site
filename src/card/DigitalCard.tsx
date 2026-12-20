@@ -13,7 +13,7 @@ import { observeCardViews } from './trackCardViews'
 
 const tabs = ['About', ...services.map(service => editions[service.id].tab), 'Contact']
 const last = tabs.length - 1
-const vcard = './anand-sarolkar.vcf'
+const vcard = './anand.vcf'
 const clamp = (value: number) => Math.max(0, Math.min(1, value))
 const ease = (t: number) => t * t * (3 - 2 * t)
 
@@ -45,13 +45,15 @@ function EmailLink() {
 
 function Chapter({ index, active, service }: { index: number; active: number; service?: Service }) {
   const edition = service && editions[service.id]
-  const title = edition?.title ?? (index === 0 ? ['Anand', 'Sarolkar'] : ['Get in', 'touch'])
+  const [lead, accent] = edition?.title ?? (index === 0 ? ['', 'Anand'] : ['Get in', 'touch'])
   const Heading = index === 0 ? 'h1' : 'h2'
   return (
     <section className="dc-chapter" id={'dc-chapter-' + index} data-current={index === active}
       data-card-section={service?.id ?? (index === last ? 'contact' : 'about')} aria-labelledby={'dc-heading-' + index}>
       <p className="dc-kicker">{index === 0 ? 'Digital business card' : edition ? 'What I do' : 'Contact'}</p>
-      <Heading className="dc-title" id={'dc-heading-' + index}><span>{title[0]}</span>{' '}<em>{title[1]}</em></Heading>
+      <Heading className="dc-title" id={'dc-heading-' + index}>
+        {lead && <><span>{lead}</span>{' '}</>}<em>{accent}</em>
+      </Heading>
       <p className="dc-description">{service ? service.intro : index === 0
         ? 'I’m an independent designer and full-stack engineer in India. I make websites, identities and tools for people building a business.'
         : 'Tell me what you’re working on, or save my details for the day you need them.'}</p>
@@ -148,7 +150,7 @@ export function DigitalCard() {
       <div className="dc-shell" ref={shell}>
         <header className="dc-header">
           <img className="dc-signature" src={signature} alt="Anand" width="532" height="124" />
-          <a className="dc-save" href={vcard} download="Anand Sarolkar.vcf"
+          <a className="dc-save" href={vcard} download="Anand.vcf"
             onClick={() => trackInteraction('contact_save', { placement: 'digital_card' })}>
             <DownloadSimple aria-hidden="true" />Save contact
           </a>
