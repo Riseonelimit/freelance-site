@@ -173,9 +173,6 @@ function Footer({ startProject }: { startProject: StartProject }) {
             <span role="status">{copied}</span>
           </div>
           <div className="social-links">
-            <a href={studio.github} target="_blank" rel="noreferrer">
-              GitHub <ArrowUpRightIcon />
-            </a>
             <a href={studio.linkedin} target="_blank" rel="noreferrer">
               LinkedIn <ArrowUpRightIcon />
             </a>

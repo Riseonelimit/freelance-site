@@ -10,7 +10,6 @@ import chatThumb from './assets/work/chatopia-small.webp'
 export const studio = {
   email: 'contact@anandrise.dev',
   portfolio: 'https://portfolio.anandrise.dev/',
-  github: 'https://github.com/Riseonelimit',
   linkedin: 'https://www.linkedin.com/in/anand-sarolkar-1298b0239/',
 }
 
