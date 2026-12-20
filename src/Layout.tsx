@@ -11,6 +11,8 @@ import { CopySimpleIcon } from '@phosphor-icons/react/dist/csr/CopySimple'
 import { ListIcon } from '@phosphor-icons/react/dist/csr/List'
 import { XIcon } from '@phosphor-icons/react/dist/csr/X'
 import { ContactDialog } from './components/ContactDialog'
+import { AnalyticsPreferences } from './components/AnalyticsPreferences'
+import { analyticsConfigured, trackInteraction } from './analytics'
 import { StudioCursor } from './components/StudioCursor'
 import {
   SectionLink,
@@ -113,7 +115,10 @@ function Masthead({ startProject }: { startProject: StartProject }) {
               key={label}
               id={id}
               aria-current={view === id ? 'location' : undefined}
-              onClick={() => setMenu(false)}
+              onClick={() => {
+                trackInteraction('section_select', { section_id: id })
+                setMenu(false)
+              }}
             >
               {label}
             </SectionLink>
@@ -155,7 +160,12 @@ function Footer({ startProject }: { startProject: StartProject }) {
         </button>
         <div className="footer-bottom">
           <div className="footer-email">
-            <a href={'mailto:' + studio.email}>{studio.email}</a>
+            <a
+              href={'mailto:' + studio.email}
+              onClick={() => trackInteraction('email_link_click', { placement: 'footer' })}
+            >
+              {studio.email}
+            </a>
             <button
               type="button"
               title="Copy email address"
@@ -173,6 +183,7 @@ function Footer({ startProject }: { startProject: StartProject }) {
             <span role="status">{copied}</span>
           </div>
           <div className="social-links">
+            {analyticsConfigured && <AnalyticsPreferences />}
             <a href={studio.linkedin} target="_blank" rel="noreferrer">
               LinkedIn <ArrowUpRightIcon />
             </a>
@@ -190,7 +201,13 @@ export default function Layout() {
   const navType = useNavigationType()
   const previous = useRef(location.pathname)
   const shutters = useRef<HTMLDivElement>(null)
-  const startProject: StartProject = (service, brief) => setInquiry({ service, ...brief })
+  const startProject: StartProject = (service, brief) => {
+    trackInteraction('enquiry_open', {
+      service_id: service,
+      enquiry_type: brief?.budget !== undefined ? 'quote' : 'project',
+    })
+    setInquiry({ service, ...brief })
+  }
   useLayoutEffect(() => {
     const changed = previous.current !== location.pathname
     if (changed) {

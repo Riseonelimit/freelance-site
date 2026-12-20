@@ -3,6 +3,7 @@ import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/csr/ArrowUpRight'
 import { CopySimpleIcon } from '@phosphor-icons/react/dist/csr/CopySimple'
 import { XIcon } from '@phosphor-icons/react/dist/csr/X'
 import { services, studio, type ServiceId } from '../content'
+import { trackInteraction } from '../analytics'
 import { copyText } from './StudioUI'
 import { StudioDialog } from './StudioDialog'
 import { ServiceSelect } from './ServiceSelect'
@@ -28,7 +29,8 @@ export function ContactDialog({
   const [budget, setBudget] = useState(initialBudget ?? '')
   const [status, setStatus] = useState('')
   const isQuote = initialBudget !== undefined
-  const topic = services.find((item) => item.id === service)?.title || 'Freelance project'
+  const selectedService = services.find((item) => item.id === service)
+  const topic = selectedService?.title || 'Freelance project'
   const senderName = name.trim()
   const subject = topic + (isQuote ? ' quote request from ' : ' enquiry from ') + senderName
   const brief = [
@@ -55,6 +57,10 @@ export function ContactDialog({
   function openDraft(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (!validBrief()) return
+    trackInteraction('email_draft_requested', {
+      service_id: selectedService?.id,
+      enquiry_type: isQuote ? 'quote' : 'project',
+    })
     window.location.href =
       'mailto:' +
       studio.email +
@@ -80,7 +86,7 @@ export function ContactDialog({
             </button>
           </div>
           <h2 id="inquiry-title">{isQuote ? 'Ask for a quote' : 'Project enquiry'}</h2>
-          <form onSubmit={openDraft}>
+          <form action="." onSubmit={openDraft}>
             <label>
               Your name
               <input
@@ -136,12 +142,15 @@ export function ContactDialog({
                 className="line-link"
                 type="button"
                 onClick={async () => {
-                  if (validBrief())
-                    setStatus(
-                      (await copyText(brief))
-                        ? 'Project brief copied.'
-                        : 'Select the project text to copy it.',
-                    )
+                  if (!validBrief()) return
+                  const copied = await copyText(brief)
+                  if (copied) {
+                    trackInteraction('brief_copied', {
+                      service_id: selectedService?.id,
+                      enquiry_type: isQuote ? 'quote' : 'project',
+                    })
+                  }
+                  setStatus(copied ? 'Project brief copied.' : 'Select the project text to copy it.')
                 }}
               >
                 <CopySimpleIcon />
@@ -152,7 +161,11 @@ export function ContactDialog({
               {status}
             </p>
           </form>
-          <a className="direct-email" href={'mailto:' + studio.email}>
+          <a
+            className="direct-email"
+            href={'mailto:' + studio.email}
+            onClick={() => trackInteraction('email_link_click', { placement: 'enquiry_form' })}
+          >
             {studio.email}
             <ArrowUpRightIcon />
           </a>

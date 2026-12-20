@@ -27,7 +27,7 @@ export function Pricing() {
             We’ll pick what fits your budget, and I’ll give you a price before we start.
           </p>
         </div>
-        <form className="quote-slip" onSubmit={askForQuote}>
+        <form className="quote-slip" action="." onSubmit={askForQuote}>
           <div className="quote-entry">
             <div className="quote-label">
               <label htmlFor="pricing-budget">

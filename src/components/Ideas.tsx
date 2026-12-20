@@ -91,7 +91,7 @@ function YourIdea() {
       </div>
       <div className="your-idea-body">
         {writing ? (
-          <form onSubmit={save} className="your-idea-form">
+          <form action="." onSubmit={save} className="your-idea-form">
             <textarea
               ref={field}
               aria-labelledby="your-idea-title"

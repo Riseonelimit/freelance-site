@@ -7,6 +7,7 @@ import { XIcon } from '@phosphor-icons/react/dist/csr/X'
 import { StudioDialog } from '../components/StudioDialog'
 import { SectionLink, useStudio } from '../components/StudioUI'
 import { projects } from '../content'
+import { trackInteraction } from '../analytics'
 import './Project.css'
 
 export function NotFound() {
@@ -40,6 +41,7 @@ function ProjectDetail({ project }: { project: Project }) {
   }, [name])
 
   function enlarge(event: MouseEvent<HTMLButtonElement>) {
+    trackInteraction('project_preview_open', { project_id: project.slug })
     const box = screen.current?.getBoundingClientRect()
     if (box && event.detail > 0 && event.clientY >= box.top && event.clientY < box.bottom) {
       setZoomAt({

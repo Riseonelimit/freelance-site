@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowsClockwiseIcon } from '@phosphor-icons/react/dist/csr/ArrowsClockwise'
 import type { Service } from '../content'
+import { trackInteraction } from '../analytics'
 import { attachPaper } from './paperRenderer'
 
 export function PaperSpecimen({ service }: { service: Service }) {
@@ -75,6 +76,7 @@ export function PaperSpecimen({ service }: { service: Service }) {
         }
         aria-describedby={back ? outputsId : undefined}
         onClick={() => {
+          if (!back) trackInteraction('service_details_view', { service_id: service.id })
           setTurn('manual')
           setBackFor(back ? null : service.id)
         }}
