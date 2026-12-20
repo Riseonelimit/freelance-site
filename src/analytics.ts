@@ -3,9 +3,12 @@ import { projects, services, type ServiceId } from './content'
 
 const containerId = 'GTM-5JQV8V72'
 const measurementId = 'G-K7KNQJ90V6'
-export const analyticsConfigured = import.meta.env.PROD
-export const consentKey = 'anand.analytics-consent'
-export type Consent = 'allow' | 'decline' | null
+const disableFlag = `ga-disable-${measurementId}` as const
+const cookielessRegions = [
+  'AT', 'BE', 'BG', 'CH', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GB', 'GR',
+  'HR', 'HU', 'IE', 'IS', 'IT', 'LI', 'LT', 'LU', 'LV', 'MT', 'NL', 'NO', 'PL', 'PT',
+  'RO', 'SE', 'SI', 'SK',
+]
 
 declare global {
   interface Window {
@@ -21,9 +24,7 @@ const pagePaths = new Set([
   ...projects.map(({ slug }) => '/work/' + slug),
   ...brandStudies.map(({ slug }) => '/services/brand/' + slug),
 ])
-const cookiePrefix = 'anand_portfolio'
 let started = false
-let allowed = false
 let lastPage = ''
 
 // Google's tag consumes the standard gtag arguments queue, including calls made while it loads.
@@ -32,35 +33,16 @@ function gtag(..._args: unknown[]) {
   queue.push(arguments)
 }
 
-export function readConsent(): Consent {
+function hasSavedOptOut() {
   try {
-    const value = localStorage.getItem(consentKey)
-    return value === 'allow' || value === 'decline' ? value : null
+    return localStorage.getItem('anand.analytics-consent') === 'decline'
   } catch {
-    return null
-  }
-}
-
-export function applyConsent(choice: Consent) {
-  const next = analyticsConfigured && choice === 'allow'
-  if (next === allowed) return
-  allowed = next
-  window[`ga-disable-${measurementId}` as const] = !next
-  if (started) gtag('consent', 'update', { analytics_storage: next ? 'granted' : 'denied' })
-  if (!next) {
-    lastPage = ''
-    for (const part of document.cookie.split(';')) {
-      const name = part.trim().split('=')[0]
-      if (name.startsWith(cookiePrefix + '_')) {
-        document.cookie = name + '=; Max-Age=0; Path=/; Domain=' + window.location.hostname
-        document.cookie = name + '=; Max-Age=0; Path=/'
-      }
-    }
+    return false
   }
 }
 
 export function trackPage(pathname: string) {
-  if (!allowed) return
+  if (!import.meta.env.PROD || window[disableFlag] || (!started && hasSavedOptOut())) return
   const path = pathname.replace(/\/+$/, '') || '/'
   const siteRoot = new URL('./', location.href)
   const page = new URL(pagePaths.has(path) ? path.slice(1) : 'not-found', siteRoot).href
@@ -73,7 +55,10 @@ export function trackPage(pathname: string) {
   if (!started) {
     window.gtag ??= gtag
     gtag('consent', 'default', {
-      analytics_storage: 'granted',
+      region: cookielessRegions,
+      analytics_storage: 'denied',
+    })
+    gtag('consent', 'default', {
       ad_storage: 'denied',
       ad_user_data: 'denied',
       ad_personalization: 'denied',
@@ -82,7 +67,7 @@ export function trackPage(pathname: string) {
       send_page_view: false,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
-      cookie_prefix: cookiePrefix,
+      cookie_prefix: 'anand_portfolio',
       cookie_domain: window.location.hostname,
     })
     const campaign = new URLSearchParams(location.search)
@@ -125,5 +110,5 @@ export function trackInteraction(event: Interaction, fields: {
   enquiry_type?: 'quote' | 'project'
   placement?: 'footer' | 'enquiry_form'
 }) {
-  if (allowed && started) gtag('event', event, { ...fields, send_to: measurementId })
+  if (started && !window[disableFlag]) gtag('event', event, { ...fields, send_to: measurementId })
 }

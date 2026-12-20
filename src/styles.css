@@ -605,57 +605,6 @@ main:focus,
   font-size: 12px;
   font-weight: 600;
 }
-.analytics-settings {
-  min-height: 38px;
-  font-size: 12px;
-  font-weight: 600;
-}
-.analytics-panel {
-  position: fixed;
-  z-index: 55;
-  bottom: max(16px, env(safe-area-inset-bottom));
-  left: 16px;
-  width: min(365px, calc(100% - 32px));
-  padding: 18px 20px;
-  color: var(--ink);
-  background: var(--paper);
-  border: 1px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-.analytics-panel h2 {
-  margin: 0;
-  font: 630 21px/1.1 var(--display);
-}
-.analytics-panel p {
-  margin: 8px 0 14px;
-  font-size: 14px;
-  line-height: 1.45;
-}
-.analytics-panel p a {
-  display: inline;
-  font: inherit;
-  color: var(--blue);
-  text-decoration: underline;
-}
-.analytics-choices {
-  display: flex;
-  gap: 8px;
-}
-.analytics-choices button {
-  padding: 8px 12px;
-  min-height: 40px;
-  border: 1px solid var(--ink);
-  font-size: 13px;
-  font-weight: 650;
-}
-.analytics-choices button[aria-pressed='true'] {
-  color: var(--paper);
-  background: var(--ink);
-}
-.analytics-panel :focus-visible {
-  outline-color: var(--blue);
-}
-
 .service-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

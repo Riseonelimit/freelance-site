@@ -11,8 +11,7 @@ import { CopySimpleIcon } from '@phosphor-icons/react/dist/csr/CopySimple'
 import { ListIcon } from '@phosphor-icons/react/dist/csr/List'
 import { XIcon } from '@phosphor-icons/react/dist/csr/X'
 import { ContactDialog } from './components/ContactDialog'
-import { AnalyticsPreferences } from './components/AnalyticsPreferences'
-import { analyticsConfigured, trackInteraction } from './analytics'
+import { trackInteraction, trackPage } from './analytics'
 import { StudioCursor } from './components/StudioCursor'
 import {
   SectionLink,
@@ -183,7 +182,6 @@ function Footer({ startProject }: { startProject: StartProject }) {
             <span role="status">{copied}</span>
           </div>
           <div className="social-links">
-            {analyticsConfigured && <AnalyticsPreferences />}
             <a href={studio.linkedin} target="_blank" rel="noreferrer">
               LinkedIn <ArrowUpRightIcon />
             </a>
@@ -208,6 +206,10 @@ export default function Layout() {
     })
     setInquiry({ service, ...brief })
   }
+  useEffect(() => {
+    trackPage(location.pathname)
+  }, [location.pathname])
+
   useLayoutEffect(() => {
     const changed = previous.current !== location.pathname
     if (changed) {

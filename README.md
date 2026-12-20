@@ -4,7 +4,7 @@ Archivo, Manrope and Phosphor license notices are bundled in [public/licenses](p
 
 ## Google Analytics
 
-The production site uses Tag Manager container `GTM-5JQV8V72` and the GA4 web stream `G-K7KNQJ90V6`. The tag loads when a visitor allows analytics. Visitors can change their choice in the footer.
+The production site starts Tag Manager container `GTM-5JQV8V72` and GA4 stream `G-K7KNQJ90V6` automatically on the first page view. It honours opt-outs saved by earlier versions and the Google Analytics browser opt-out. The tag uses cookieless measurement in the EEA, the UK and Switzerland. Advertising storage and personalisation are disabled.
 
 The router reports a separate page view for each screen, using paths such as `/services/web`. A navigation click within the homepage records a section selection. The container owns the Google tag configuration for this stream.
 
